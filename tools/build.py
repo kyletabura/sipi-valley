@@ -161,6 +161,25 @@ STEPS = [("Message", "Say hello on WhatsApp, or call, and tell us you want to vi
 def numbered(items, cls="steps"):
     return f'<ol class="{cls}">' + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in items) + "</ol>"
 
+# positions from OpenStreetMap (read 27 Nov 2026); which fall the client calls "second" and "third" is not confirmed
+PLACES = [  # name, lat, lon, text
+    ("First Fall", 1.33811, 34.37994, "The first of the Sipi Falls. Ask us about the walk to it."),
+    ("Simba Fall", 1.33715, 34.38477, "One of the falls near Sipi. Ask whether it is on your hike."),
+    ("Ngasire Fall", 1.33679, 34.38526, "One of the falls near Sipi. Ask whether it is on your hike."),
+    ("Chebukoch Fall", 1.33148, 34.39556, "A waterfall east of the village. Ask whether it is on your hike."),
+    ("Sipi village", 1.33076, 34.37428, "Head for Sipi, then ask us for the meeting point when you book."),
+]
+def mapblock():
+    items = "".join(f'<li><button type="button" aria-pressed="{"true" if not i else "false"}" data-lat="{la}" data-lon="{lo}" data-text="{t}"><i>{i + 1}</i><span>{n}</span></button></li>' for i, (n, la, lo, t) in enumerate(PLACES))
+    n, _, _, t = PLACES[0]
+    directions = btn("Get directions to Sipi", "https://www.google.com/maps/dir/?api=1&destination=1.33076,34.37428", "dark")
+    return f'''<section class="mapsec" id="map">
+  <div class="map-side"><h2>Find the falls</h2><p>Tap a place to see where it is.</p><ol class="places">{items}</ol>
+    <div class="place" aria-live="polite"><h3 id="placeName">{n}</h3><p id="placeText">{t}</p></div>
+    <div class="actions">{directions}</div></div>
+  <div class="map-box"><div id="sipiMap" role="region" aria-label="Map of waterfalls around Sipi"><p>The map loads here. <a href="https://www.openstreetmap.org/#map=15/1.3349/34.3850" target="_blank" rel="noopener">Open it on OpenStreetMap</a></p></div></div>
+</section>'''
+
 # ---------- home ----------
 tabs = "".join(f'<button type="button" role="tab" id="t{i}" aria-controls="p{i}" aria-selected="{"true" if not i else "false"}" aria-label="{t[2]}"></button>' for i, t in enumerate(TRIPS))
 panels = "".join(f'<div class="slide" id="p{i}" role="tabpanel" aria-labelledby="t{i}"><div class="split-ph">{img(p)}</div><div class="split-tx"><p class="kind">{kind}</p><h3>{name}</h3><p>{text}</p><div class="actions">{btn("See this trip", f"tours.html#{sid}", "dark")}</div></div></div>' for i, (sid, kind, name, text, _, p) in enumerate(TRIPS))
@@ -182,6 +201,7 @@ home = f'''<section class="hero">
 <section class="band">{img("abseil")}
   <div class="wrap band-in"><div><h2>Come down beside the water</h2><p>Abseiling puts you on the same cliff you were just looking up at.</p><div class="actions">{btn("Ask about abseiling", wa(f"Hello {NAME}, I would like to ask about abseiling."))}</div></div>{numbered(ROPE, "rope")}</div>
 </section>
+{mapblock()}
 <section class="section">
   {head("On the trail", "Photos and video sent by the Sipi Valley team.")}
   <div class="wrap trail"><figure class="trail-video">{VIDEO}</figure>{img("path")}{img("viewpoint")}{img("group")}{img("upside-down")}</div>
@@ -222,7 +242,7 @@ page("about.html", f"About | {NAME}", f"{NAME} offers hiking and abseiling at th
 
 # ---------- contact and booking ----------
 page("contact.html", f"Contact | {NAME}", f"Call or WhatsApp {NUM} to book a Sipi Falls hike or abseiling.",
-     phead("air-valley", "Come to Sipi", "Call or message us. Tell us when you want to come and what you want to do.") + enquire("air-orbit"))
+     phead("air-valley", "Come to Sipi", "Call or message us. Tell us when you want to come and what you want to do.") + enquire("air-orbit") + mapblock())
 page("book.html", f"Book a trip | {NAME}", "Choose your trip and date, then send it on WhatsApp.",
      f'<section class="book wrap"><div><h1>Book a trip</h1><p>Fill this in and send it on WhatsApp. We will agree the price, meeting point and time with you.</p>{img("abseil")}</div>{form()}</section>')
 print("built")

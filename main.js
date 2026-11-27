@@ -84,6 +84,44 @@
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
   }
 
+  /* map: Leaflet loads only when the section is close, to save mobile data */
+  var mapEl = $('#sipiMap');
+  if (mapEl && 'IntersectionObserver' in window) {
+    var picks = $$('.places button'), map = null, pins = [], chosen = 0;
+    var choose = function (i, move) {
+      chosen = i;
+      picks.forEach(function (b, n) { b.setAttribute('aria-pressed', n === i); });
+      $('#placeName').textContent = picks[i].querySelector('span').textContent;
+      $('#placeText').textContent = picks[i].dataset.text;
+      pins.forEach(function (p, n) { p.getElement().firstChild.classList.toggle('on', n === i); p.setZIndexOffset(n === i ? 500 : 0); });
+      if (map && move) map.setView([+picks[i].dataset.lat, +picks[i].dataset.lon], 16, { animate: !still });
+    };
+    picks.forEach(function (b, i) { b.addEventListener('click', function () { choose(i, true); }); });
+    var draw = function () {
+      mapEl.textContent = '';
+      map = L.map(mapEl, { scrollWheelZoom: false, dragging: !L.Browser.mobile });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+      var points = picks.map(function (b) { return [+b.dataset.lat, +b.dataset.lon]; });
+      map.fitBounds(points, { padding: [48, 48] });
+      pins = points.map(function (p, i) {
+        return L.marker(p, { icon: L.divIcon({ className: '', html: '<span class="pin">' + (i + 1) + '</span>', iconSize: [34, 34] }), title: picks[i].querySelector('span').textContent })
+          .addTo(map).on('click', function () { choose(i, false); });
+      });
+      choose(chosen, false);
+    };
+    var watch = new IntersectionObserver(function (found) {
+      if (!found[0].isIntersecting) return;
+      watch.disconnect();
+      var css = document.createElement('link'), js = document.createElement('script');
+      css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      css.onload = function () { document.head.appendChild(js); };
+      js.onload = draw;
+      document.head.appendChild(css);
+    }, { rootMargin: '600px' });
+    watch.observe(mapEl);
+  }
+
   /* forms open WhatsApp with the message filled in */
   var f = $('#enquiry');
   if (f) f.addEventListener('submit', function (e) {

@@ -20,6 +20,11 @@ Kyle rejected a first version that copied the Hass design. Keep this one origina
 - privateexplorers.com: ways to explore, numbered picture band, booking steps, enquiry block.
 Kept from his standing rules: multi-page, phone menu, "Request a call back" footer form, footer credit.
 
+## Map
+`mapblock()` in `tools/build.py` (home and contact). Kyle liked the map on tourisme-sumene-artense.com.
+Positions from OpenStreetMap (First, Simba, Ngasire, Chebukoch falls; Sipi village). Client must confirm which
+they call "second" and "third", and the meeting point. Leaflet 1.9.4 from unpkg, OSM tiles (keep attribution).
+
 ## Pictures and video
 - Client's own: 9 photos and the flag abseil video (WhatsApp, 25 Nov 2026).
 - Magnific stock drone footage of Sipi Falls (real location, no people): items 5916410, 1106723, 1101044.
