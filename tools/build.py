@@ -1,0 +1,228 @@
+"""Writes the six pages. Edit text here, then run: python tools/build.py  (style.css and main.js are hand-written)."""
+import os
+from urllib.parse import quote
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NAME = "Sipi Valley Adventures"
+NUM, CALL, WA = "0775 715 352", "tel:+256775715352", "https://wa.me/256775715352"
+
+ALT = {
+    "first-fall": "The first Sipi waterfall dropping into mist under a deep blue sky",
+    "second-fall": "The second Sipi waterfall, twin streams with a rainbow across the spray",
+    "third-fall": "The third Sipi waterfall falling past an orange rock cliff into green pools",
+    "path": "Walkers with sticks on a red earth path leading towards a waterfall",
+    "viewpoint": "A visitor looking up at a twin waterfall from a green viewpoint",
+    "group": "A group of hikers standing near a thundering waterfall",
+    "ropes": "Three people in yellow helmets on ropes above rocks beside a waterfall",
+    "abseil": "A person stretched out on a rope in front of a wall of falling water",
+    "upside-down": "Two abseilers hanging upside down on one rope in front of a waterfall",
+    "air-orbit": "Aerial view of a tall Sipi waterfall pouring past an orange cliff",
+    "air-cliff": "Aerial view of Sipi Falls dropping over a curved cliff into a green hollow",
+    "air-valley": "Aerial view of Sipi Falls with green farmland stretching beyond the cliff",
+    "hero-wide": "Aerial view of Sipi Falls and the green valley around it",
+}
+
+def img(n, cls="", lazy=True):
+    w, h = Image.open(os.path.join(ROOT, "assets", "img", n + ".webp")).size
+    extra = (' loading="lazy"' if lazy else ' fetchpriority="high"') + (f' class="{cls}"' if cls else "")
+    return f'<img src="assets/img/{n}.webp" alt="{ALT[n]}" width="{w}" height="{h}"{extra}>'
+
+def wa(text=""):
+    return WA + ("?text=" + quote(text) if text else "")
+
+def btn(label, href, kind="solid"):
+    ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+    return f'<a class="btn btn-{kind}" href="{href}"{ext}>{label}</a>'
+
+# ---------- copy: only what the client's chat and photos show ----------
+TRIPS = [  # id, kind, name, text, points, picture
+    ("first", "Waterfall hike", "First waterfall", "Walk out to the first of the Sipi Falls, where the water drops into a cloud of its own spray. Stop, look up and take your photo.",
+     ["A hike to the first fall", "Cliffs, mist and green growth", "Ask us about the walk"], "first-fall"),
+    ("second", "Waterfall hike", "Second waterfall", "The second fall comes over the edge in broad white streams. In these photos a rainbow sits right across the spray.",
+     ["A hike to the second fall", "Wide water over dark rock", "Bring a camera"], "second-fall"),
+    ("third", "Waterfall hike", "Third waterfall", "At the third fall a single thin column pours past an orange cliff and lands among bright green rocks.",
+     ["A hike to the third fall", "A tall cliff and an open view", "Wear shoes with grip"], "third-fall"),
+    ("abseiling", "On the rope", "Abseiling", "Leave the path and take to the rope. Helmet on, you come down the rock face with the waterfall beside you.",
+     ["Abseiling beside a waterfall", "Helmets and ropes", "Tell us if it is your first time"], "ropes"),
+]
+NEEDS = ["Waterfall hike", "Abseiling", "Hike and abseil", "Not sure yet"]
+PAGES = [("index.html", "Home"), ("tours.html", "Tours"), ("gallery.html", "Gallery"), ("about.html", "About"), ("contact.html", "Contact")]
+
+def nav(file):
+    def link(f, label):
+        cur = ' aria-current="page"' if f == file else ""
+        return f'<a href="{f}"{cur}>{label}</a>'
+    left = "".join(link(*p) for p in PAGES[:3])
+    right = "".join(link(*p) for p in PAGES[3:])
+    menu = "".join(link(*p) for p in PAGES + [("book.html", "Book a trip")])
+    return f'''<header class="nav{" over" if file != "book.html" else ""}" id="nav">
+  <button class="burger" id="open" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
+  <nav class="nav-l" aria-label="Main">{left}</nav>
+  <a class="brand" href="index.html" aria-label="{NAME}, home"><b>Sipi Valley</b><span>Adventures</span></a>
+  <nav class="nav-r" aria-label="More">{right}<a class="nav-book" href="book.html">Book</a></nav>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button class="menu-x" id="close" type="button" aria-label="Close menu">&times;</button>
+  <nav aria-label="Menu">{menu}</nav>
+  <p><a href="{CALL}">Call {NUM}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></p>
+</dialog>
+<noscript><nav class="nojs">{menu}</nav></noscript>'''
+
+def footer():
+    links = "".join(f'<a href="{f}">{l}</a>' for f, l in PAGES + [("book.html", "Book a trip")])
+    return f'''<footer class="foot">
+  <div class="wrap callback">
+    <h2>Request a call back</h2>
+    <form id="callback" novalidate>
+      <input type="tel" name="phone" placeholder="Your phone number" autocomplete="tel" aria-label="Your phone number" required>
+      <button type="submit">Send on WhatsApp</button>
+      <p class="msg" role="alert"></p>
+    </form>
+  </div>
+  <div class="wrap foot-cols">
+    <div><p class="foot-name">Sipi Valley Adventures</p><p>Waterfall hikes and abseiling at Sipi Falls, eastern Uganda.</p></div>
+    <nav aria-label="Footer">{links}</nav>
+    <div><a href="{CALL}">{NUM}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><p>Sipi, eastern Uganda</p></div>
+  </div>
+  <div class="wrap legal"><p>Aerial video and aerial pictures of Sipi Falls: licensed stock from Magnific.</p><p>Website design by <a href="https://www.kyletabura.com" target="_blank" rel="noopener">Kyle Tabura</a>, <a href="https://www.kyletabura.com" target="_blank" rel="noopener">www.kyletabura.com</a></p></div>
+</footer>'''
+
+def page(file, title, desc, main):
+    html = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#10231c">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="assets/img/hero-wide.webp">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{nav(file)}
+<main id="main">
+{main}
+</main>
+{footer()}
+<a class="wa-float" href="{WA}" target="_blank" rel="noopener">WhatsApp</a>
+<script src="main.js" defer></script>
+</body>
+</html>
+'''
+    with open(os.path.join(ROOT, file), "w", encoding="utf8", newline="\n") as f:
+        f.write(html)
+
+def head(title, text=""):
+    p = f"<p>{text}</p>" if text else ""
+    return f'<div class="heading wrap"><h2>{title}</h2>{p}</div>'
+
+def phead(pic, title, text):
+    return f'<section class="phead">{img(pic, lazy=False)}<div><h1>{title}</h1><p>{text}</p></div></section>'
+
+def form():
+    opts = "".join(f"<option>{v}</option>" for v in NEEDS)
+    return f'''<form class="enquiry" id="enquiry" novalidate>
+  <label>What would you like to do?<select name="trip">{opts}</select></label>
+  <div class="two"><label>Date<input type="date" name="date"></label><label>How many people?<input type="number" name="people" min="1" inputmode="numeric"></label></div>
+  <label>Your name<input name="name" autocomplete="name" required></label>
+  <label>Anything we should know?<textarea name="notes" rows="3"></textarea></label>
+  <p class="msg" role="alert"></p>
+  <button class="btn btn-solid" type="submit">Send on WhatsApp</button>
+  <p class="note">This opens WhatsApp with your message ready to send.</p>
+</form>'''
+
+def enquire(pic="air-valley"):
+    return f'''<section class="enquire">{img(pic)}
+  <div class="wrap enquire-in">
+    <div><h2>Plan your visit</h2><p>Tell us your date and the number of people. Ask about prices, meeting point and timing.</p>
+      <dl><div><dt>Call</dt><dd><a href="{CALL}">{NUM}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="{WA}" target="_blank" rel="noopener">{NUM}</a></dd></div><div><dt>Where</dt><dd>Sipi, eastern Uganda</dd></div></dl></div>
+    {form()}
+  </div>
+</section>'''
+
+def split(i, sid, kind, name, text, pts, pic, actions, level="h2"):
+    li = "".join(f"<li>{p}</li>" for p in pts)
+    ul = f"<ul>{li}</ul>" if pts else ""
+    return f'<article class="split{" flip" if i % 2 else ""}"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="split-ph">{img(pic)}</div><div class="split-tx"><p class="kind">{kind}</p><{level}>{name}</{level}><p>{text}</p>{ul}<div class="actions">{actions}</div></div></article>'
+
+VIDEO = '<video controls preload="none" playsinline poster="assets/img/flag-abseil.webp" aria-label="Video of an abseiler with the Uganda flag in front of a waterfall"><source src="assets/video/flag-abseil.mp4" type="video/mp4"></video>'
+STEPS = [("Message", "Say hello on WhatsApp, or call, and tell us you want to visit."), ("Choose", "Pick a waterfall hike, abseiling or both."),
+         ("Agree", "Settle the date, price, meeting point and number of people."), ("Come", "Meet us in Sipi and set off for the water.")]
+def numbered(items, cls="steps"):
+    return f'<ol class="{cls}">' + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in items) + "</ol>"
+
+# ---------- home ----------
+tabs = "".join(f'<button type="button" role="tab" id="t{i}" aria-controls="p{i}" aria-selected="{"true" if not i else "false"}" aria-label="{t[2]}"></button>' for i, t in enumerate(TRIPS))
+panels = "".join(f'<div class="slide" id="p{i}" role="tabpanel" aria-labelledby="t{i}"><div class="split-ph">{img(p)}</div><div class="split-tx"><p class="kind">{kind}</p><h3>{name}</h3><p>{text}</p><div class="actions">{btn("See this trip", f"tours.html#{sid}", "dark")}</div></div></div>' for i, (sid, kind, name, text, _, p) in enumerate(TRIPS))
+tiles = "".join(f'<a class="tile" href="tours.html#{sid}"><span><small>{kind}</small><b>{name}</b></span>{img(p)}</a>' for sid, kind, name, _, _, p in TRIPS)
+ROPE = [("Helmet on", "Start at the top with your helmet on."), ("Clip in", "Fix on to the rope and ask anything you like."), ("Lean back", "Step over the edge, one foot at a time."), ("Come down", "Take in the falls from a place few photos show.")]
+home = f'''<section class="hero">
+  <video id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-wide.webp" data-wide="assets/video/hero-wide.mp4" data-tall="assets/video/hero-tall.mp4" data-tall-poster="assets/img/hero-tall.webp" aria-label="Drone footage of Sipi Falls"></video>
+  <button class="pause" id="pause" type="button" hidden>Pause video</button>
+</section>
+<section class="strip">
+  <div class="strip-tx"><h1>Walk to the Sipi Falls</h1><p>Waterfall hikes and abseiling in eastern Uganda.</p></div>
+  <a class="strip-book" href="{wa(f"Hello {NAME}, I would like to book a trip.")}" target="_blank" rel="noopener">Book on WhatsApp</a>
+</section>
+<section class="section">
+  {head("Explore Sipi", "Three waterfalls, red earth paths and a rope beside the water. Come on foot, and come down on the rope if you dare.")}
+  <div class="slides" id="slides">{panels}<div class="dots" role="tablist" aria-label="Highlights">{tabs}</div></div>
+  <div class="tiles">{tiles}</div>
+</section>
+<section class="band">{img("abseil")}
+  <div class="wrap band-in"><div><h2>Come down beside the water</h2><p>Abseiling puts you on the same cliff you were just looking up at.</p><div class="actions">{btn("Ask about abseiling", wa(f"Hello {NAME}, I would like to ask about abseiling."))}</div></div>{numbered(ROPE, "rope")}</div>
+</section>
+<section class="section">
+  {head("On the trail", "Photos and video sent by the Sipi Valley team.")}
+  <div class="wrap trail"><figure class="trail-video">{VIDEO}</figure>{img("path")}{img("viewpoint")}{img("group")}{img("upside-down")}</div>
+  <p class="center">{btn("Open the gallery", "gallery.html", "line")}</p>
+</section>
+<section class="section tint">{head("How booking works")}<div class="wrap">{numbered(STEPS)}</div></section>
+{enquire()}'''
+page("index.html", f"{NAME} | Sipi Falls hikes and abseiling, Uganda", f"Hike to the Sipi Falls and abseil beside a waterfall with {NAME}. Book on WhatsApp {NUM}.", home)
+
+# ---------- tours ----------
+BRING = [("Shoes with grip", "Paths near waterfalls can be wet and slippery."), ("A rain jacket", "Spray and mountain weather can soak you."), ("Water and a snack", "Ask what is available where you will be walking."), ("Your questions", "Ask about price, timing, meeting point and fitness before you travel.")]
+rows = "".join(split(i, sid, kind, name, text, pts, pic, btn("Ask about this", wa(f"Hello {NAME}, I would like to ask about: {name}.")) + btn("Book", "book.html", "line")) for i, (sid, kind, name, text, pts, pic) in enumerate(TRIPS))
+page("tours.html", f"Tours | {NAME}", "Hikes to the first, second and third Sipi waterfalls, and abseiling. Ask for prices on WhatsApp.",
+     phead("air-orbit", "Pick your trip", "Hike to any of the three waterfalls, or come down beside one on a rope.")
+     + f'<section class="section">{rows}</section><section class="section tint">{head("Before you come")}<div class="wrap">{numbered(BRING)}</div></section>' + enquire())
+
+# ---------- gallery ----------
+PH = [("viewpoint", "Hikes", "Looking up at the water"), ("abseil", "Abseiling", "Flying on the rope"), ("air-cliff", "Waterfalls", "The falls from the air"),
+      ("second-fall", "Waterfalls", "Second waterfall"), ("path", "Hikes", "The red path in"), ("ropes", "Abseiling", "Three on the ropes"),
+      ("third-fall", "Waterfalls", "Third waterfall"), ("upside-down", "Abseiling", "Upside down"), ("first-fall", "Waterfalls", "First waterfall"),
+      ("air-valley", "Waterfalls", "Falls and farmland"), ("group", "Hikes", "A group at the falls"), ("air-orbit", "Waterfalls", "Cliff and water")]
+flt = "".join(f'<button type="button" data-filter="{c}" aria-pressed="{"true" if c == "All" else "false"}">{c}</button>' for c in ["All", "Waterfalls", "Hikes", "Abseiling"])
+figs = "".join(f'<figure data-cat="{c}"><a href="assets/img/{n}.webp" data-lb="{label}">{img(n)}</a><figcaption>{label}</figcaption></figure>' for n, c, label in PH)
+page("gallery.html", f"Gallery | {NAME}", "Photos and video of Sipi Falls, waterfall hikes and abseiling.",
+     phead("air-cliff", "Gallery", "Waterfalls, paths and ropes. Tap any photo to see it larger.")
+     + f'<section class="section"><div class="wrap"><div class="filters" role="group" aria-label="Filter photos">{flt}</div><div class="masonry" id="masonry">{figs}</div></div></section>'
+     + f'<section class="section tint">{head("On the rope")}<div class="wrap film">{VIDEO}</div></section>'
+     + '<dialog class="lb" id="lb" aria-label="Photo viewer"><img id="lbImg" src="assets/img/abseil.webp" alt=""><div><button type="button" data-step="-1">Previous</button><span id="lbCap"></span><button type="button" data-step="1">Next</button><button type="button" data-step="0">Close</button></div></dialog>'
+     + enquire())
+
+# ---------- about ----------
+page("about.html", f"About | {NAME}", f"{NAME} offers hiking and abseiling at the Sipi Falls in eastern Uganda.",
+     phead("air-valley", "About us", "Hiking and abseiling at the Sipi Falls, eastern Uganda.")
+     + f'<section class="section">{head("Boots, rope and water", f"{NAME} takes visitors hiking to the Sipi Falls and abseiling beside the water.")}'
+     + split(0, "", "On foot", "The walk in", "The walk gives you the valley slowly: red paths, green slopes and the sound of water getting louder.", [], "path", btn("See the hikes", "tours.html", "dark"))
+     + split(1, "", "On the rope", "The way down", "The rope gives you the same cliff from a very different angle, with the waterfall right beside you.", [], "upside-down", btn("See abseiling", "tours.html#abseiling", "dark"))
+     + f'</section><section class="section tint">{head("How booking works")}<div class="wrap">{numbered(STEPS)}</div></section>' + enquire("air-cliff"))
+
+# ---------- contact and booking ----------
+page("contact.html", f"Contact | {NAME}", f"Call or WhatsApp {NUM} to book a Sipi Falls hike or abseiling.",
+     phead("air-valley", "Come to Sipi", "Call or message us. Tell us when you want to come and what you want to do.") + enquire("air-orbit"))
+page("book.html", f"Book a trip | {NAME}", "Choose your trip and date, then send it on WhatsApp.",
+     f'<section class="book wrap"><div><h1>Book a trip</h1><p>Fill this in and send it on WhatsApp. We will agree the price, meeting point and time with you.</p>{img("abseil")}</div>{form()}</section>')
+print("built")

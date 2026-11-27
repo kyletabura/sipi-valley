@@ -5,145 +5,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Book a trip | Sipi Valley Adventures</title>
 <meta name="description" content="Choose your trip and date, then send it on WhatsApp.">
-<meta name="theme-color" content="#0a2a20">
+<meta name="theme-color" content="#10231c">
 <meta property="og:title" content="Book a trip | Sipi Valley Adventures">
 <meta property="og:description" content="Choose your trip and date, then send it on WhatsApp.">
-<meta property="og:image" content="assets/img/abseil.webp">
+<meta property="og:image" content="assets/img/hero-wide.webp">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body data-page="plan">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
-  <div class="wrap">
-    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="burger"><i></i><i></i></span></button>
-    <nav class="nav-links" id="menu" aria-label="Main">
-      <a class="only-m" href="index.html">Home</a>
-      <a href="tours.html">Tours</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a class="m-plan" href="book.html" data-plan>Book a trip</a>
-    </nav>
-    <a class="logo" href="index.html" aria-label="Sipi Valley Adventures, home">
-      <img class="l-dark" src="assets/logo-dark.svg" alt="Sipi Valley Adventures" width="196" height="48">
-      <img class="l-light" src="assets/logo.svg" alt="" width="196" height="48">
-    </a>
-    <div class="nav-r">
-      <a class="btn btn-primary nav-cta" href="book.html" data-plan>Book a trip</a>
-      <a class="btn btn-primary nav-plan-m" href="book.html" data-plan>Book</a>
-    </div>
-  </div>
+  <button class="burger" id="open" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
+  <nav class="nav-l" aria-label="Main"><a href="index.html">Home</a><a href="tours.html">Tours</a><a href="gallery.html">Gallery</a></nav>
+  <a class="brand" href="index.html" aria-label="Sipi Valley Adventures, home"><b>Sipi Valley</b><span>Adventures</span></a>
+  <nav class="nav-r" aria-label="More"><a href="about.html">About</a><a href="contact.html">Contact</a><a class="nav-book" href="book.html">Book</a></nav>
 </header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button class="menu-x" id="close" type="button" aria-label="Close menu">&times;</button>
+  <nav aria-label="Menu"><a href="index.html">Home</a><a href="tours.html">Tours</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html" aria-current="page">Book a trip</a></nav>
+  <p><a href="tel:+256775715352">Call 0775 715 352</a><a href="https://wa.me/256775715352" target="_blank" rel="noopener">WhatsApp us</a></p>
+</dialog>
+<noscript><nav class="nojs"><a href="index.html">Home</a><a href="tours.html">Tours</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html" aria-current="page">Book a trip</a></nav></noscript>
 <main id="main">
-
-<section class="page-hero">
-  <div class="wrap">
-    <h1 data-r>Book a trip.</h1>
-    <p class="lead" data-r>Two quick steps, then your message opens in WhatsApp ready to send.</p>
-  </div>
-</section>
-<div class="plan-wrap">
-<section class="plan" id="plan">
-  <div class="wrap">
-    
-    <div class="plan-grid">
-      <form class="planform" id="planForm" novalidate data-r>
-        <ol class="plan-steps"><li class="on" data-step="1">1. Your trip</li><li data-step="2">2. Your details</li></ol>
-        <div class="plan-step" data-step="1">
-          <h3>Your trip</h3>
-          <fieldset><legend>What would you like to do?</legend><div class="opts"><label class="opt"><input type="radio" name="what" value="Waterfall hike"><span>Waterfall hike</span></label><label class="opt"><input type="radio" name="what" value="Abseiling"><span>Abseiling</span></label><label class="opt"><input type="radio" name="what" value="Hike and abseil"><span>Hike and abseil</span></label><label class="opt"><input type="radio" name="what" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
-          <label>Where are you travelling from?<input name="where" placeholder="Area or town" autocomplete="off"></label>
-          <label>When would you like to come?<input type="date" name="when"></label>
-          <label>How many people?<input type="number" name="size" min="1" inputmode="numeric" placeholder="For example 2"></label>
-          <label>Anything we should know?<textarea name="notes" placeholder="First visit, group, questions"></textarea></label>
-          <p class="plan-msg" role="alert"></p>
-          <button type="button" class="btn btn-primary" data-next>Proceed to next step</button>
-        </div>
-        <div class="plan-step" data-step="2" hidden>
-          <h3>Your details</h3>
-          <label>Your name<input name="name" autocomplete="name" required></label>
-          <label>Phone or WhatsApp number<input type="tel" name="phone" autocomplete="tel" required></label>
-          
-          <p class="plan-msg" role="alert"></p>
-          <div class="actions"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="submit" class="btn btn-primary">Send on WhatsApp</button></div>
-          <p class="note">This opens WhatsApp with your trip details ready to send.</p>
-        </div>
-      </form>
-      <aside class="plan-side" data-r><h3>Prefer to talk?</h3><p>Call or send a WhatsApp message.</p><a href="tel:+256775715352">0775 715 352</a><a href="https://wa.me/256775715352" target="_blank" rel="noopener">WhatsApp</a><p>Sipi, eastern Uganda</p></aside>
-    </div>
-  </div>
-</section>
-</div>
-
+<section class="book wrap"><div><h1>Book a trip</h1><p>Fill this in and send it on WhatsApp. We will agree the price, meeting point and time with you.</p><img src="assets/img/abseil.webp" alt="A person stretched out on a rope in front of a wall of falling water" width="1080" height="956" loading="lazy"></div><form class="enquiry" id="enquiry" novalidate>
+  <label>What would you like to do?<select name="trip"><option>Waterfall hike</option><option>Abseiling</option><option>Hike and abseil</option><option>Not sure yet</option></select></label>
+  <div class="two"><label>Date<input type="date" name="date"></label><label>How many people?<input type="number" name="people" min="1" inputmode="numeric"></label></div>
+  <label>Your name<input name="name" autocomplete="name" required></label>
+  <label>Anything we should know?<textarea name="notes" rows="3"></textarea></label>
+  <p class="msg" role="alert"></p>
+  <button class="btn btn-solid" type="submit">Send on WhatsApp</button>
+  <p class="note">This opens WhatsApp with your message ready to send.</p>
+</form></section>
 </main>
-<footer data-theme="dark">
-  <div class="wrap news">
-    <h2 class="serif">Request a call back</h2>
-    <form class="pillform" id="callback" novalidate>
+<footer class="foot">
+  <div class="wrap callback">
+    <h2>Request a call back</h2>
+    <form id="callback" novalidate>
       <input type="tel" name="phone" placeholder="Your phone number" autocomplete="tel" aria-label="Your phone number" required>
-      <button type="submit" aria-label="Send your number on WhatsApp"><i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+      <button type="submit">Send on WhatsApp</button>
+      <p class="msg" role="alert"></p>
     </form>
   </div>
-  <div class="wrap foot">
-    <div class="brand">
-      <img src="assets/logo.svg" alt="Sipi Valley Adventures. Hike the falls" width="260" height="64" loading="lazy">
-      <p>Waterfall hikes and abseiling at Sipi Falls, eastern Uganda.</p>
-    </div>
-    <nav aria-label="Footer">
-      <h2>Pages</h2>
-      <a href="index.html">Home</a>
-      <a href="tours.html">Tours</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="book.html">Book a trip</a>
-    </nav>
-    <div class="contact-col">
-      <h2>Contact</h2>
-      <a href="tel:+256775715352">0775 715 352</a>
-      <a href="https://wa.me/256775715352" target="_blank" rel="noopener">WhatsApp</a>
-      <p>Sipi, eastern Uganda</p>
-    </div>
+  <div class="wrap foot-cols">
+    <div><p class="foot-name">Sipi Valley Adventures</p><p>Waterfall hikes and abseiling at Sipi Falls, eastern Uganda.</p></div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="tours.html">Tours</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book a trip</a></nav>
+    <div><a href="tel:+256775715352">0775 715 352</a><a href="https://wa.me/256775715352" target="_blank" rel="noopener">WhatsApp</a><p>Sipi, eastern Uganda</p></div>
   </div>
-  <div class="wrap legal"><p>Sipi Valley Adventures. Hike the falls.</p><p>Website design by <a href="https://www.kyletabura.com" target="_blank" rel="noopener">Kyle Tabura</a>, <a href="https://www.kyletabura.com" target="_blank" rel="noopener">www.kyletabura.com</a></p></div>
-  <p class="mega" aria-hidden="true">Sipi Valley</p>
+  <div class="wrap legal"><p>Aerial video and aerial pictures of Sipi Falls: licensed stock from Magnific.</p><p>Website design by <a href="https://www.kyletabura.com" target="_blank" rel="noopener">Kyle Tabura</a>, <a href="https://www.kyletabura.com" target="_blank" rel="noopener">www.kyletabura.com</a></p></div>
 </footer>
-<a class="plan-bar" href="book.html" data-plan>Book a trip <i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-<div class="chat" id="chat">
-  <div class="chat-teaser" id="chatTeaser" hidden>
-    <button type="button" class="chat-x" id="chatX" aria-label="Dismiss">&times;</button>
-    <b>Sipi Valley team</b>
-    <span>Chat to one of our experts now</span>
-  </div>
-  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with the Sipi Valley team" hidden>
-    <div class="chat-top">
-      <img src="assets/logo.svg" alt="" width="56" height="31">
-      <div><b>Sipi Valley team</b><span>Trips and questions</span></div>
-      <button type="button" id="chatClose" aria-label="Close chat">&times;</button>
-    </div>
-    <div class="chat-body">
-      <p class="bub">Hello! Tell us when you want to come and what you want to do. We will pick it up on WhatsApp.</p>
-      <div class="quick"><button type="button" data-q="I would like to book a waterfall hike.">Waterfall hike</button><button type="button" data-q="I would like to book abseiling.">Abseiling</button><button type="button" data-q="Please send me your prices.">Prices</button></div>
-    </div>
-    <form class="chat-form" id="chatForm" novalidate>
-      <input name="msg" placeholder="Type your message" aria-label="Your message" autocomplete="off">
-      <button type="submit" aria-label="Send on WhatsApp"><i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
-    </form>
-  </div>
-  <button type="button" class="chat-btn" id="chatBtn" aria-label="Chat with our team" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-  </button>
-</div>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="loader" id="loader" aria-hidden="true"><img src="assets/logo-dark.svg" alt=""></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js"></script>
+<a class="wa-float" href="https://wa.me/256775715352" target="_blank" rel="noopener">WhatsApp</a>
+<script src="main.js" defer></script>
 </body>
 </html>

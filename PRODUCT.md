@@ -16,4 +16,4 @@ Show the waterfall hikes and abseiling, and get a booking message on WhatsApp.
 
 ## Evidence on Hand
 
-9 photos and 1 video sent by the client on WhatsApp (25 Nov 2026). See CLAUDE.md for facts and gaps.
+9 photos and 1 video sent by the client on WhatsApp (25 Nov 2026), plus Magnific stock drone footage of Sipi Falls. See CLAUDE.md for facts and gaps.

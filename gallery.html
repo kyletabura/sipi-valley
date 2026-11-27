@@ -4,135 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gallery | Sipi Valley Adventures</title>
-<meta name="description" content="Photos and video from waterfall hikes and abseiling at Sipi Falls.">
-<meta name="theme-color" content="#0a2a20">
+<meta name="description" content="Photos and video of Sipi Falls, waterfall hikes and abseiling.">
+<meta name="theme-color" content="#10231c">
 <meta property="og:title" content="Gallery | Sipi Valley Adventures">
-<meta property="og:description" content="Photos and video from waterfall hikes and abseiling at Sipi Falls.">
-<meta property="og:image" content="assets/img/abseil.webp">
+<meta property="og:description" content="Photos and video of Sipi Falls, waterfall hikes and abseiling.">
+<meta property="og:image" content="assets/img/hero-wide.webp">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body data-page="projects">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="nav">
-  <div class="wrap">
-    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="burger"><i></i><i></i></span></button>
-    <nav class="nav-links" id="menu" aria-label="Main">
-      <a class="only-m" href="index.html">Home</a>
-      <a href="tours.html">Tours</a>
-      <a href="gallery.html" aria-current="page">Gallery</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a class="m-plan" href="book.html" data-plan>Book a trip</a>
-    </nav>
-    <a class="logo" href="index.html" aria-label="Sipi Valley Adventures, home">
-      <img class="l-dark" src="assets/logo-dark.svg" alt="Sipi Valley Adventures" width="196" height="48">
-      <img class="l-light" src="assets/logo.svg" alt="" width="196" height="48">
-    </a>
-    <div class="nav-r">
-      <a class="btn btn-primary nav-cta" href="book.html" data-plan>Book a trip</a>
-      <a class="btn btn-primary nav-plan-m" href="book.html" data-plan>Book</a>
-    </div>
-  </div>
+<header class="nav over" id="nav">
+  <button class="burger" id="open" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
+  <nav class="nav-l" aria-label="Main"><a href="index.html">Home</a><a href="tours.html">Tours</a><a href="gallery.html" aria-current="page">Gallery</a></nav>
+  <a class="brand" href="index.html" aria-label="Sipi Valley Adventures, home"><b>Sipi Valley</b><span>Adventures</span></a>
+  <nav class="nav-r" aria-label="More"><a href="about.html">About</a><a href="contact.html">Contact</a><a class="nav-book" href="book.html">Book</a></nav>
 </header>
-<main id="main">
-<section class="page-hero"><div class="wrap"><h1 data-r>The valley in pictures.</h1><p class="lead" data-r>Waterfalls, paths and ropes. Tap any photo to see it larger.</p></div></section><section class="section" style="padding-top:0"><div class="wrap"><div class="filters" role="group" aria-label="Filter photos"><button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Waterfalls" aria-pressed="false">Waterfalls</button><button type="button" data-filter="Hikes" aria-pressed="false">Hikes</button><button type="button" data-filter="Abseiling" aria-pressed="false">Abseiling</button></div><div class="masonry" id="masonry"><figure data-cat="Hikes"><img src="assets/img/viewpoint.webp" alt="A visitor looking up at a twin waterfall from a green viewpoint" width="888" height="1080" loading="lazy"><button type="button" aria-label="View Looking up at the water larger"></button><figcaption>Looking up at the water</figcaption></figure><figure data-cat="Abseiling"><img src="assets/img/abseil.webp" alt="A person stretched out on a rope in front of a wall of falling water" width="1080" height="956" loading="lazy"><button type="button" aria-label="View Flying on the rope larger"></button><figcaption>Flying on the rope</figcaption></figure><figure data-cat="Waterfalls"><img src="assets/img/second-fall.webp" alt="The second Sipi waterfall, twin streams with a rainbow across the spray" width="716" height="765" loading="lazy"><button type="button" aria-label="View Second waterfall larger"></button><figcaption>Second waterfall</figcaption></figure><figure data-cat="Hikes"><img src="assets/img/path.webp" alt="Walkers with sticks on a red earth path leading towards a waterfall" width="882" height="1080" loading="lazy"><button type="button" aria-label="View The red path in larger"></button><figcaption>The red path in</figcaption></figure><figure data-cat="Abseiling"><img src="assets/img/ropes.webp" alt="Three people in yellow helmets on ropes above rocks beside a waterfall" width="960" height="1280" loading="lazy"><button type="button" aria-label="View Three on the ropes larger"></button><figcaption>Three on the ropes</figcaption></figure><figure data-cat="Waterfalls"><img src="assets/img/third-fall.webp" alt="The third Sipi waterfall falling past an orange rock cliff into green pools" width="716" height="765" loading="lazy"><button type="button" aria-label="View Third waterfall larger"></button><figcaption>Third waterfall</figcaption></figure><figure data-cat="Abseiling"><img src="assets/img/upside-down.webp" alt="Two abseilers hanging upside down on one rope in front of a waterfall" width="830" height="1080" loading="lazy"><button type="button" aria-label="View Upside down larger"></button><figcaption>Upside down</figcaption></figure><figure data-cat="Waterfalls"><img src="assets/img/first-fall.webp" alt="The first Sipi waterfall dropping into mist under a deep blue sky" width="716" height="717" loading="lazy"><button type="button" aria-label="View First waterfall larger"></button><figcaption>First waterfall</figcaption></figure><figure data-cat="Hikes"><img src="assets/img/group.webp" alt="A group of hikers standing near a thundering waterfall" width="678" height="900" loading="lazy"><button type="button" aria-label="View A group at the falls larger"></button><figcaption>A group at the falls</figcaption></figure></div></div></section><section class="section" style="padding-top:0"><div class="wrap"><div class="vids"><figure data-r><video controls preload="none" playsinline poster="assets/img/flag-abseil.webp"><source src="assets/video/flag-abseil.mp4" type="video/mp4"></video><figcaption>Abseiling with the Uganda flag</figcaption></figure></div></div></section><dialog class="lb" id="lb" aria-label="Photo viewer"><img id="lbImg" alt=""><div class="lb-bar"><button type="button" id="lbPrev">Previous</button><span id="lbCap"></span><span><button type="button" id="lbNext">Next</button> <button type="button" id="lbClose">Close</button></span></div></dialog><section class="cta section" data-theme="dark"><div class="wrap"><h2 class="h-xl" data-r>The falls are<br>waiting.</h2><div class="actions" data-r><a class="btn btn-primary" href="https://wa.me/256775715352" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg> Book on WhatsApp</a><a class="btn btn-ghost" href="tel:+256775715352">Call 0775 715 352</a></div></div></section>
-<dialog class="plan-dialog" id="planDialog" aria-label="Book a trip">
-  <div class="pd-bar"><h2>Book a trip</h2><button type="button" class="pd-close" id="pdClose" aria-label="Close">&times;</button></div>
-  <div class="pd-body">
-    <form class="planform" id="planForm" novalidate>
-        <ol class="plan-steps"><li class="on" data-step="1">1. Your trip</li><li data-step="2">2. Your details</li></ol>
-        <div class="plan-step" data-step="1">
-          <h3>Your trip</h3>
-          <fieldset><legend>What would you like to do?</legend><div class="opts"><label class="opt"><input type="radio" name="what" value="Waterfall hike"><span>Waterfall hike</span></label><label class="opt"><input type="radio" name="what" value="Abseiling"><span>Abseiling</span></label><label class="opt"><input type="radio" name="what" value="Hike and abseil"><span>Hike and abseil</span></label><label class="opt"><input type="radio" name="what" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
-          <label>Where are you travelling from?<input name="where" placeholder="Area or town" autocomplete="off"></label>
-          <label>When would you like to come?<input type="date" name="when"></label>
-          <label>How many people?<input type="number" name="size" min="1" inputmode="numeric" placeholder="For example 2"></label>
-          <label>Anything we should know?<textarea name="notes" placeholder="First visit, group, questions"></textarea></label>
-          <p class="plan-msg" role="alert"></p>
-          <button type="button" class="btn btn-primary" data-next>Proceed to next step</button>
-        </div>
-        <div class="plan-step" data-step="2" hidden>
-          <h3>Your details</h3>
-          <label>Your name<input name="name" autocomplete="name" required></label>
-          <label>Phone or WhatsApp number<input type="tel" name="phone" autocomplete="tel" required></label>
-          
-          <p class="plan-msg" role="alert"></p>
-          <div class="actions"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="submit" class="btn btn-primary">Send on WhatsApp</button></div>
-          <p class="note">This opens WhatsApp with your trip details ready to send.</p>
-        </div>
-      </form>
-    <p class="pd-alt">Prefer to talk? Call <a href="tel:+256775715352">0775 715 352</a> or message us on <a href="https://wa.me/256775715352" target="_blank" rel="noopener">WhatsApp</a>. <a href="book.html">Open the form on its own page</a></p>
-  </div>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button class="menu-x" id="close" type="button" aria-label="Close menu">&times;</button>
+  <nav aria-label="Menu"><a href="index.html">Home</a><a href="tours.html">Tours</a><a href="gallery.html" aria-current="page">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book a trip</a></nav>
+  <p><a href="tel:+256775715352">Call 0775 715 352</a><a href="https://wa.me/256775715352" target="_blank" rel="noopener">WhatsApp us</a></p>
 </dialog>
+<noscript><nav class="nojs"><a href="index.html">Home</a><a href="tours.html">Tours</a><a href="gallery.html" aria-current="page">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book a trip</a></nav></noscript>
+<main id="main">
+<section class="phead"><img src="assets/img/air-cliff.webp" alt="Aerial view of Sipi Falls dropping over a curved cliff into a green hollow" width="1920" height="1080" fetchpriority="high"><div><h1>Gallery</h1><p>Waterfalls, paths and ropes. Tap any photo to see it larger.</p></div></section><section class="section"><div class="wrap"><div class="filters" role="group" aria-label="Filter photos"><button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Waterfalls" aria-pressed="false">Waterfalls</button><button type="button" data-filter="Hikes" aria-pressed="false">Hikes</button><button type="button" data-filter="Abseiling" aria-pressed="false">Abseiling</button></div><div class="masonry" id="masonry"><figure data-cat="Hikes"><a href="assets/img/viewpoint.webp" data-lb="Looking up at the water"><img src="assets/img/viewpoint.webp" alt="A visitor looking up at a twin waterfall from a green viewpoint" width="888" height="1080" loading="lazy"></a><figcaption>Looking up at the water</figcaption></figure><figure data-cat="Abseiling"><a href="assets/img/abseil.webp" data-lb="Flying on the rope"><img src="assets/img/abseil.webp" alt="A person stretched out on a rope in front of a wall of falling water" width="1080" height="956" loading="lazy"></a><figcaption>Flying on the rope</figcaption></figure><figure data-cat="Waterfalls"><a href="assets/img/air-cliff.webp" data-lb="The falls from the air"><img src="assets/img/air-cliff.webp" alt="Aerial view of Sipi Falls dropping over a curved cliff into a green hollow" width="1920" height="1080" loading="lazy"></a><figcaption>The falls from the air</figcaption></figure><figure data-cat="Waterfalls"><a href="assets/img/second-fall.webp" data-lb="Second waterfall"><img src="assets/img/second-fall.webp" alt="The second Sipi waterfall, twin streams with a rainbow across the spray" width="716" height="765" loading="lazy"></a><figcaption>Second waterfall</figcaption></figure><figure data-cat="Hikes"><a href="assets/img/path.webp" data-lb="The red path in"><img src="assets/img/path.webp" alt="Walkers with sticks on a red earth path leading towards a waterfall" width="882" height="1080" loading="lazy"></a><figcaption>The red path in</figcaption></figure><figure data-cat="Abseiling"><a href="assets/img/ropes.webp" data-lb="Three on the ropes"><img src="assets/img/ropes.webp" alt="Three people in yellow helmets on ropes above rocks beside a waterfall" width="960" height="1280" loading="lazy"></a><figcaption>Three on the ropes</figcaption></figure><figure data-cat="Waterfalls"><a href="assets/img/third-fall.webp" data-lb="Third waterfall"><img src="assets/img/third-fall.webp" alt="The third Sipi waterfall falling past an orange rock cliff into green pools" width="716" height="765" loading="lazy"></a><figcaption>Third waterfall</figcaption></figure><figure data-cat="Abseiling"><a href="assets/img/upside-down.webp" data-lb="Upside down"><img src="assets/img/upside-down.webp" alt="Two abseilers hanging upside down on one rope in front of a waterfall" width="830" height="1080" loading="lazy"></a><figcaption>Upside down</figcaption></figure><figure data-cat="Waterfalls"><a href="assets/img/first-fall.webp" data-lb="First waterfall"><img src="assets/img/first-fall.webp" alt="The first Sipi waterfall dropping into mist under a deep blue sky" width="716" height="717" loading="lazy"></a><figcaption>First waterfall</figcaption></figure><figure data-cat="Waterfalls"><a href="assets/img/air-valley.webp" data-lb="Falls and farmland"><img src="assets/img/air-valley.webp" alt="Aerial view of Sipi Falls with green farmland stretching beyond the cliff" width="1920" height="1080" loading="lazy"></a><figcaption>Falls and farmland</figcaption></figure><figure data-cat="Hikes"><a href="assets/img/group.webp" data-lb="A group at the falls"><img src="assets/img/group.webp" alt="A group of hikers standing near a thundering waterfall" width="678" height="900" loading="lazy"></a><figcaption>A group at the falls</figcaption></figure><figure data-cat="Waterfalls"><a href="assets/img/air-orbit.webp" data-lb="Cliff and water"><img src="assets/img/air-orbit.webp" alt="Aerial view of a tall Sipi waterfall pouring past an orange cliff" width="1920" height="1080" loading="lazy"></a><figcaption>Cliff and water</figcaption></figure></div></div></section><section class="section tint"><div class="heading wrap"><h2>On the rope</h2></div><div class="wrap film"><video controls preload="none" playsinline poster="assets/img/flag-abseil.webp" aria-label="Video of an abseiler with the Uganda flag in front of a waterfall"><source src="assets/video/flag-abseil.mp4" type="video/mp4"></video></div></section><dialog class="lb" id="lb" aria-label="Photo viewer"><img id="lbImg" src="assets/img/abseil.webp" alt=""><div><button type="button" data-step="-1">Previous</button><span id="lbCap"></span><button type="button" data-step="1">Next</button><button type="button" data-step="0">Close</button></div></dialog><section class="enquire"><img src="assets/img/air-valley.webp" alt="Aerial view of Sipi Falls with green farmland stretching beyond the cliff" width="1920" height="1080" loading="lazy">
+  <div class="wrap enquire-in">
+    <div><h2>Plan your visit</h2><p>Tell us your date and the number of people. Ask about prices, meeting point and timing.</p>
+      <dl><div><dt>Call</dt><dd><a href="tel:+256775715352">0775 715 352</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/256775715352" target="_blank" rel="noopener">0775 715 352</a></dd></div><div><dt>Where</dt><dd>Sipi, eastern Uganda</dd></div></dl></div>
+    <form class="enquiry" id="enquiry" novalidate>
+  <label>What would you like to do?<select name="trip"><option>Waterfall hike</option><option>Abseiling</option><option>Hike and abseil</option><option>Not sure yet</option></select></label>
+  <div class="two"><label>Date<input type="date" name="date"></label><label>How many people?<input type="number" name="people" min="1" inputmode="numeric"></label></div>
+  <label>Your name<input name="name" autocomplete="name" required></label>
+  <label>Anything we should know?<textarea name="notes" rows="3"></textarea></label>
+  <p class="msg" role="alert"></p>
+  <button class="btn btn-solid" type="submit">Send on WhatsApp</button>
+  <p class="note">This opens WhatsApp with your message ready to send.</p>
+</form>
+  </div>
+</section>
 </main>
-<footer data-theme="dark">
-  <div class="wrap news">
-    <h2 class="serif">Request a call back</h2>
-    <form class="pillform" id="callback" novalidate>
+<footer class="foot">
+  <div class="wrap callback">
+    <h2>Request a call back</h2>
+    <form id="callback" novalidate>
       <input type="tel" name="phone" placeholder="Your phone number" autocomplete="tel" aria-label="Your phone number" required>
-      <button type="submit" aria-label="Send your number on WhatsApp"><i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+      <button type="submit">Send on WhatsApp</button>
+      <p class="msg" role="alert"></p>
     </form>
   </div>
-  <div class="wrap foot">
-    <div class="brand">
-      <img src="assets/logo.svg" alt="Sipi Valley Adventures. Hike the falls" width="260" height="64" loading="lazy">
-      <p>Waterfall hikes and abseiling at Sipi Falls, eastern Uganda.</p>
-    </div>
-    <nav aria-label="Footer">
-      <h2>Pages</h2>
-      <a href="index.html">Home</a>
-      <a href="tours.html">Tours</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="book.html">Book a trip</a>
-    </nav>
-    <div class="contact-col">
-      <h2>Contact</h2>
-      <a href="tel:+256775715352">0775 715 352</a>
-      <a href="https://wa.me/256775715352" target="_blank" rel="noopener">WhatsApp</a>
-      <p>Sipi, eastern Uganda</p>
-    </div>
+  <div class="wrap foot-cols">
+    <div><p class="foot-name">Sipi Valley Adventures</p><p>Waterfall hikes and abseiling at Sipi Falls, eastern Uganda.</p></div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="tours.html">Tours</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="book.html">Book a trip</a></nav>
+    <div><a href="tel:+256775715352">0775 715 352</a><a href="https://wa.me/256775715352" target="_blank" rel="noopener">WhatsApp</a><p>Sipi, eastern Uganda</p></div>
   </div>
-  <div class="wrap legal"><p>Sipi Valley Adventures. Hike the falls.</p><p>Website design by <a href="https://www.kyletabura.com" target="_blank" rel="noopener">Kyle Tabura</a>, <a href="https://www.kyletabura.com" target="_blank" rel="noopener">www.kyletabura.com</a></p></div>
-  <p class="mega" aria-hidden="true">Sipi Valley</p>
+  <div class="wrap legal"><p>Aerial video and aerial pictures of Sipi Falls: licensed stock from Magnific.</p><p>Website design by <a href="https://www.kyletabura.com" target="_blank" rel="noopener">Kyle Tabura</a>, <a href="https://www.kyletabura.com" target="_blank" rel="noopener">www.kyletabura.com</a></p></div>
 </footer>
-<a class="plan-bar" href="book.html" data-plan>Book a trip <i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-<div class="chat" id="chat">
-  <div class="chat-teaser" id="chatTeaser" hidden>
-    <button type="button" class="chat-x" id="chatX" aria-label="Dismiss">&times;</button>
-    <b>Sipi Valley team</b>
-    <span>Chat to one of our experts now</span>
-  </div>
-  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with the Sipi Valley team" hidden>
-    <div class="chat-top">
-      <img src="assets/logo.svg" alt="" width="56" height="31">
-      <div><b>Sipi Valley team</b><span>Trips and questions</span></div>
-      <button type="button" id="chatClose" aria-label="Close chat">&times;</button>
-    </div>
-    <div class="chat-body">
-      <p class="bub">Hello! Tell us when you want to come and what you want to do. We will pick it up on WhatsApp.</p>
-      <div class="quick"><button type="button" data-q="I would like to book a waterfall hike.">Waterfall hike</button><button type="button" data-q="I would like to book abseiling.">Abseiling</button><button type="button" data-q="Please send me your prices.">Prices</button></div>
-    </div>
-    <form class="chat-form" id="chatForm" novalidate>
-      <input name="msg" placeholder="Type your message" aria-label="Your message" autocomplete="off">
-      <button type="submit" aria-label="Send on WhatsApp"><i class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
-    </form>
-  </div>
-  <button type="button" class="chat-btn" id="chatBtn" aria-label="Chat with our team" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-  </button>
-</div>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="loader" id="loader" aria-hidden="true"><img src="assets/logo-dark.svg" alt=""></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js"></script>
+<a class="wa-float" href="https://wa.me/256775715352" target="_blank" rel="noopener">WhatsApp</a>
+<script src="main.js" defer></script>
 </body>
 </html>

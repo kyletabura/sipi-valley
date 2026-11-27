@@ -22,18 +22,39 @@ for name, (key, keep) in PICS.items():
     im = load(key)
     save(im.crop((0, 0, im.width, round(im.height * keep))), name)
 
-# desktop hero: three of their photos side by side, cropped, never enlarged
-panels = [("viewpoint", .72), ("upside-down", .5), ("path", .55)]  # (picture, horizontal focus)
-hero = Image.new("RGB", (1928, 1080), (6, 24, 18))
-for i, (name, fx) in enumerate(panels):
-    im = Image.open(os.path.join(OUT, name + ".webp"))
-    x = round((im.width - 640) * fx)
-    hero.paste(im.crop((x, 0, x + 640, 1080)), (i * 644, 0))
-save(hero, "hero")
-
 video = glob.glob(os.path.join(SRC, "video*.mp4"))[0]
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-c:v", "libx264", "-crf", "26", "-preset", "slow",
                 "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
                 os.path.join(VID, "flag-abseil.mp4")], check=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", video, "-frames:v", "1",
                 os.path.join(OUT, "flag-abseil.webp")], check=True)
+
+# ---------- hero montage and wide stills: Magnific stock drone footage of Sipi Falls (assets/src/stock) ----------
+STOCK = os.path.join(SRC, "stock")
+CUTS = [("5916410", 1.0, .485), ("1106723", 9.0, .54), ("1101044", 3.0, .58)]  # (clip, start second, waterfall x)
+LEN, FADE = 6.0, 0.8
+
+def montage(out, vf, crf):
+    args, graph = [], []
+    for i, (clip, start, x) in enumerate(CUTS):
+        args += ["-ss", str(start), "-t", str(LEN), "-i", os.path.join(STOCK, clip + ".mp4")]
+        graph.append(f"[{i}:v]{vf(x)},fps=25,setsar=1,settb=AVTB[v{i}]")
+    graph.append(f"[v0][v1]xfade=duration={FADE}:offset={LEN - FADE}[a];[a][v2]xfade=duration={FADE}:offset={2 * (LEN - FADE)},format=yuv420p[o]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *args, "-filter_complex", ";".join(graph), "-map", "[o]", "-an",
+                    "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-movflags", "+faststart", os.path.join(VID, out)], check=True)
+    print(out, os.path.getsize(os.path.join(VID, out)) // 1024, "KB")
+
+montage("hero-wide.mp4", lambda x: "scale=1600:900", 29)
+montage("hero-tall.mp4", lambda x: f"crop=608:1080:{round(1920 * x - 304)}:0", 29)
+
+def still(src, t, name, vf="null"):
+    tmp = os.path.join(OUT, name + ".png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", src, "-frames:v", "1", "-vf", vf, tmp], check=True)
+    save(Image.open(tmp).convert("RGB"), name)
+    os.remove(tmp)
+
+still(os.path.join(VID, "hero-wide.mp4"), 0, "hero-wide")
+still(os.path.join(VID, "hero-tall.mp4"), 0, "hero-tall")
+still(os.path.join(STOCK, "1106723.mp4"), 15, "air-orbit")
+still(os.path.join(STOCK, "1101044.mp4"), 12, "air-cliff")
+still(os.path.join(STOCK, "5916410.mp4"), 10, "air-valley")
