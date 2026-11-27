@@ -92,7 +92,7 @@ def footer():
     <nav aria-label="Footer">{links}</nav>
     <div><a href="{CALL}">{NUM}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><p>Sipi, eastern Uganda</p></div>
   </div>
-  <div class="wrap legal"><p>Aerial video and aerial pictures of Sipi Falls, and the hiker photos on the About, Contact and Tours pages: licensed stock from Magnific. Map outline: &copy; OpenStreetMap contributors.</p><p>Website design by <a href="https://www.kyletabura.com" target="_blank" rel="noopener">Kyle Tabura</a>, <a href="https://www.kyletabura.com" target="_blank" rel="noopener">www.kyletabura.com</a></p></div>
+  <div class="wrap legal"><p>Aerial video and aerial pictures of Sipi Falls, and the hiker photos on the About, Contact and Tours pages: licensed stock from Magnific. Map: outline &copy; OpenStreetMap contributors; borders geoBoundaries; lakes Natural Earth.</p><p>Website design by <a href="https://www.kyletabura.com" target="_blank" rel="noopener">Kyle Tabura</a>, <a href="https://www.kyletabura.com" target="_blank" rel="noopener">www.kyletabura.com</a></p></div>
 </footer>'''
 
 def page(file, title, desc, main):
@@ -170,33 +170,54 @@ STEPS = [("Message", "Message us on WhatsApp, or call, to start planning."), ("C
 def numbered(items, cls="steps"):
     return f'<ol class="{cls}">' + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in items) + "</ol>"
 
-# map of Uganda: outline from OpenStreetMap (tools/uganda.json); town positions are approximate public coordinates
-UG = json.load(open(os.path.join(ROOT, "tools", "uganda.json")))
-WEST, EAST = min(p[0] for p in UG), max(p[0] for p in UG)
-SOUTH, NORTH = min(p[1] for p in UG), max(p[1] for p in UG)
-PLACES = [  # name, lat, lon, label side, text
-    ("Sipi Falls", 1.338, 34.380, "up", "Our hikes and abseiling are here, on the slopes of Mount Elgon in eastern Uganda."),
-    ("Mbale", 1.080, 34.175, "down", "A large town near Sipi. Ask us how to travel up from here."),
-    ("Kampala", 0.348, 32.582, "up", "Coming from the capital? Ask us about the journey and the meeting point."),
-    ("Entebbe", 0.045, 32.445, "down", "Arriving by air? Tell us your date and ask how to reach Sipi."),
+# tourist map of Uganda: paths from tools/map_data.py; town positions are approximate public coordinates
+UG = json.load(open(os.path.join(ROOT, "tools", "uganda-map.json")))
+ICONS = {  # small line drawings, 24 x 24
+    "falls": '<path d="M3 6h5v13M21 4h-5v15M11 7v10M13.5 5v10M6 21c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5"/>',
+    "town": '<path d="M4 21V9l5-3v15M9 21V4l7 3v14M16 21v-9l4 2v7M3 21h18"/>',
+    "plane": '<path d="M12 3c1 0 1.500 1 1.500 2v5l7 4v2l-7-2v4l2.500 2v1.500L12 20.500l-4 1V20l2.500-2v-4l-7 2v-2l7-4V5c0-1 .5-2 1.5-2z"/>',
+}
+PLACES = [  # name, lat, lon, icon, picture, text
+    ("Sipi Falls", 1.338, 34.380, "falls", "first-fall", "Our hikes and abseiling are here, on the slopes of Mount Elgon in eastern Uganda."),
+    ("Mbale", 1.080, 34.175, "town", "air-valley", "A large town near Sipi. Ask us how to travel up from here."),
+    ("Kampala", 0.348, 32.582, "town", "path", "Coming from the capital? Ask us about the journey and the meeting point."),
+    ("Entebbe", 0.045, 32.445, "plane", "viewpoint", "Arriving by air? Tell us your date and ask how to reach Sipi."),
 ]
+TOWNS = [("Arua", 3.020, 30.911), ("Gulu", 2.774, 32.299), ("Kitgum", 3.278, 32.887), ("Moroto", 2.534, 34.667), ("Lira", 2.249, 32.900),
+         ("Soroti", 1.715, 33.611), ("Masindi", 1.684, 31.715), ("Hoima", 1.431, 31.352), ("Jinja", 0.424, 33.204), ("Fort Portal", 0.671, 30.275),
+         ("Kasese", 0.183, 30.083), ("Masaka", -0.340, 31.734), ("Mbarara", -0.607, 30.654), ("Kabale", -1.249, 29.990)]
 def mapblock():
-    pts = "L".join(f"{(x - WEST) * 100:.1f} {(NORTH - y) * 100:.1f}" for x, y in UG)
+    w, h = UG["w"], UG["h"]
+    west, east, south, north = UG["bounds"]
+    xy = lambda la, lo: ((lo - west) / (east - west) * 100, (north - la) / (north - south) * 100)
+    pad = 70
+    rings = "".join(f'<use href="#ug-line" class="ring" style="stroke-width:{n}"/><use href="#ug-line" class="gap" style="stroke-width:{n - 2.4}"/>' for n in (130, 94, 60))
+    dots = "".join(f'<li style="left:{xy(la, lo)[0]:.2f}%;top:{xy(la, lo)[1]:.2f}%">{n}</li>' for n, la, lo in TOWNS)
     pins, items = "", ""
-    for i, (n, la, lo, side, t) in enumerate(PLACES):
-        left, top = (lo - WEST) / (EAST - WEST) * 100, (NORTH - la) / (NORTH - SOUTH) * 100
+    for i, (n, la, lo, icon, pic, t) in enumerate(PLACES):
+        left, top = xy(la, lo)
         on = "true" if not i else "false"
-        pins += f'<button type="button" class="pin {side}{" main" if not i else ""}" style="left:{left:.2f}%;top:{top:.2f}%" data-i="{i}" aria-pressed="{on}" aria-label="{n}"><span>{n}</span></button>'
-        items += f'<li><button type="button" data-i="{i}" aria-pressed="{on}" data-name="{n}" data-text="{t}">{n}</button></li>'
-    directions = btn("Get directions to Sipi", "https://www.google.com/maps/dir/?api=1&destination=1.33076,34.37428")
-    return f'''<section class="mapsec section" id="map">
-  <div class="wrap map-in">
-    <div class="map-side"><h2>Find us in Uganda</h2><p>Pick a place on the map.</p><ul class="places">{items}</ul>
-      <div class="place" aria-live="polite"><h3 id="placeName">{PLACES[0][0]}</h3><p id="placeText">{PLACES[0][4]}</p></div>{directions}</div>
-    <div class="ug" style="aspect-ratio:{(EAST - WEST) * 100:.0f}/{(NORTH - SOUTH) * 100:.0f}">
-      <svg viewBox="0 0 {(EAST - WEST) * 100:.1f} {(NORTH - SOUTH) * 100:.1f}" role="img" aria-label="Map of Uganda"><path pathLength="1" d="M{pts}Z"/></svg>{pins}
-    </div>
+        svg = f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[icon]}</svg>'
+        pins += f'<button type="button" class="pin" style="left:{left:.2f}%;top:{top:.2f}%" data-i="{i}" aria-pressed="{on}" aria-label="{n}"><i>{svg}</i><span>{n}</span></button>'
+        items += f'<li><button type="button" data-i="{i}" aria-pressed="{on}" data-name="{n}" data-text="{t}" data-pic="assets/img/{pic}.webp">{svg}{n}</button></li>'
+    n, _, _, icon, pic, t = PLACES[0]
+    go = "https://www.google.com/maps/dir/?api=1&destination=1.33076,34.37428"
+    return f'''<section class="mapsec" id="map">
+  <div class="map-side">
+    <div class="map-photo"><img id="placePic" src="assets/img/{pic}.webp" alt="" loading="lazy"></div>
+    <h2>Tourist map<b>of Uganda</b></h2>
+    <div class="place" aria-live="polite"><span class="badge" id="placeIcon"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[icon]}</svg></span><div><h3 id="placeName">{n}</h3><p id="placeText">{t}</p><a href="{go}" target="_blank" rel="noopener">Directions to Sipi</a></div></div>
+    <ul class="places">{items}</ul>
   </div>
+  <div class="map-panel"><div class="ug" style="aspect-ratio:{w + 2 * pad:.0f}/{h + 2 * pad:.0f}">
+    <svg class="ug-art" viewBox="{-pad} {-pad} {w + 2 * pad:.1f} {h + 2 * pad:.1f}" role="img" aria-label="Map of Uganda with district borders and lakes">
+      <defs><path id="ug-line" d="{UG["outline"]}"/><clipPath id="ug-clip"><path d="{UG["outline"]}"/></clipPath></defs>
+      {rings}<use href="#ug-line" class="halo"/><use href="#ug-line" class="land"/>
+      <g clip-path="url(#ug-clip)"><path class="district" d="{UG["districts"]}"/><path class="region" d="{UG["regions"]}"/><path class="water" d="{UG["water"]}"/></g>
+      <use href="#ug-line" class="edge" pathLength="1"/>
+    </svg>
+    <div class="ug-over" style="left:{pad / (w + 2 * pad) * 100:.2f}%;right:{pad / (w + 2 * pad) * 100:.2f}%;top:{pad / (h + 2 * pad) * 100:.2f}%;bottom:{pad / (h + 2 * pad) * 100:.2f}%"><ul class="towns" aria-label="Towns">{dots}</ul>{pins}</div>
+  </div></div>
 </section>'''
 
 def memories():

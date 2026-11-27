@@ -91,6 +91,8 @@
       $$('.places button, .ug .pin').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.i === i); });
       $('#placeName').textContent = places[i].dataset.name;
       $('#placeText').textContent = places[i].dataset.text;
+      $('#placePic').src = places[i].dataset.pic;
+      $('#placeIcon').innerHTML = places[i].querySelector('svg').outerHTML;
     };
     $$('.places button, .ug .pin').forEach(function (b) { b.addEventListener('click', function () { choose(+b.dataset.i); }); });
   }
@@ -130,8 +132,10 @@
     arrive('.rope li', { y: 60, opacity: 0, duration: .9, stagger: .18, ease: 'back.out(1.6)' }, '.rope');
     each('.band > img, .enquire > img', function (im) { gsap.fromTo(im, { yPercent: -10, scale: 1.2 }, { yPercent: 10, scale: 1.2, ease: 'none', scrollTrigger: scrub(im.parentElement) }); });
     if ($('.ug')) {
-      gsap.fromTo('.ug path', { strokeDashoffset: 1, fillOpacity: 0 }, { strokeDashoffset: 0, fillOpacity: 1, duration: 2.2, ease: 'power2.inOut', scrollTrigger: { trigger: '.ug', start: 'top 80%', once: true } });
-      arrive('.ug .pin', { scale: 0, duration: .8, stagger: .15, delay: 1.2, ease: 'back.out(2)' }, '.ug');
+      gsap.fromTo('.ug .edge', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', scrollTrigger: { trigger: '.ug', start: 'top 80%', once: true } });
+      arrive('.ug .towns li', { opacity: 0, duration: .5, stagger: .05, delay: .6 }, '.ug');
+      arrive('.ug .pin', { scale: 0, duration: .8, stagger: .15, delay: 1.1, ease: 'back.out(2)' }, '.ug');
+      arrive('.map-photo', { x: -60, opacity: 0, duration: 1.1, ease: 'expo.out' });
     }
     if ($('.rope-line')) gsap.fromTo('.rope-line', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: scrub('.journey-in', 'top 85%', 'center 55%') });
     arrive('.journey li', { y: 100, opacity: 0, rotate: 4, duration: 1, stagger: .16, ease: 'expo.out' }, '.journey-in');

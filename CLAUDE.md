@@ -33,8 +33,9 @@ After the hero: photo collage (`memories()`, idea from travelworldescape.com). "
 - Home hero: giant "Sipi" over the drone video. Do not change.
 - Every inner page: the Hass-site page top (`phero()`: big heading left, short line right, light background).
   Kyle rejected picture heroes, pill-shaped photo columns, the glass card and a scrolling word strip.
-- Map: a drawn map of Uganda (`mapblock()`, outline `tools/uganda.json` from OpenStreetMap, keep the credit).
-  Town positions are approximate. Home and Contact. No tile maps.
+- Map: tourist map of Uganda copying tourisme-sumene-artense.com (photo card left; contour rings, halo, district
+  and region borders, lakes, town dots, round icon pins right). `mapblock()`; data from `python tools/map_data.py`
+  (boundary files in `assets/src/geo`). Keep the data credits in the footer. Town positions are approximate.
 - GSAP + ScrollTrigger from cdnjs; content must stay visible without them. Form boxes are rounded.
 - Stock photos (Black people only): Magnific 39590141 (premium), 5223524, 5223520, in `stock-*.webp`.
   Footer names where stock is used; keep it true. `stock-view` is unused (a town shows behind the hiker).
@@ -56,7 +57,7 @@ After the hero: photo collage (`memories()`, idea from travelworldescape.com). "
 `python -m http.server 8140`, then http://localhost:8140
 
 ## Live
-Not published. Publish, message the client or change the CRM only when Kyle asks.
+Published on Kyle's request (27 Nov). Message the client or change the CRM only when Kyle asks.
 
 ## Gotchas
 - Client media is small (video 368x496, photos 678-1080px wide): never enlarge much.
