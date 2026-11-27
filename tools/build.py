@@ -63,7 +63,7 @@ def nav(file):
     left = "".join(link(*p) for p in PAGES[:3])
     right = "".join(link(*p) for p in PAGES[3:])
     menu = "".join(link(*p) for p in PAGES + [("book.html", "Book a trip")])
-    return f'''<header class="nav{" over" if file == "index.html" else ""}" id="nav">
+    return f'''<header class="nav over" id="nav">
   <button class="burger" id="open" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
   <nav class="nav-l" aria-label="Main">{left}</nav>
   <a class="brand" href="index.html" aria-label="{NAME}, home"><b>Sipi Valley</b><span>Adventures</span></a>
@@ -135,8 +135,10 @@ def head(title, text=""):
     p = f"<p>{text}</p>" if text else ""
     return f'<div class="heading wrap"><h2>{title}</h2>{p}</div>'
 
-def phero(title, text):
-    return f'<section class="page-hero"><div class="wrap"><h1>{title}</h1><p>{text}</p></div></section>'
+def phero(pic, first, second, text):  # the Hass-site hero: full photo, big headline bottom left
+    return f'''<section class="page-hero">{img(pic, lazy=False)}<div class="wrap">
+  <h1><span>{first}</span> <em>{second}</em></h1><p>{text}</p>
+  <div class="actions">{btn("Book on WhatsApp", wa(f"Hello {NAME}, I would like to book a trip."))}{btn("Call " + NUM, CALL, "ghost")}</div></div></section>'''
 
 def form():
     opts = "".join(f"<option>{v}</option>" for v in NEEDS)
@@ -275,7 +277,7 @@ page("index.html", f"{NAME} | Sipi Falls hikes and abseiling, Uganda", f"Hike to
 BRING = [("Shoes with grip", "Paths near waterfalls can be wet and slippery."), ("A rain jacket", "Spray and mountain weather can soak you."), ("Water and a snack", "Ask what is available where you will be walking."), ("Your questions", "Ask about price, timing, meeting point and fitness before you travel.")]
 rows = "".join(split(i, sid, kind, name, text, pts, pic, btn("Ask about this", wa(f"Hello {NAME}, I would like to ask about: {name}.")) + btn("Book", "book.html", "line")) for i, (sid, kind, name, text, pts, pic) in enumerate(TRIPS))
 page("tours.html", f"Tours | {NAME}", "Hikes to the first, second and third Sipi waterfalls, and abseiling. Ask for prices on WhatsApp.",
-     phero("Pick your trip.", "Hike to any of the three waterfalls, or come down beside one on a rope.")
+     phero("air-orbit", "Pick your", "trip", "Hike to any of the three waterfalls, or come down beside one on a rope.")
      + f'<section class="section flush">{rows}</section><section class="section tint">{head("Before you come")}<div class="wrap before"><figure class="reveal">{img("stock-hiker")}</figure>{numbered(BRING)}</div></section>' + enquire())
 
 # ---------- gallery ----------
@@ -286,7 +288,7 @@ PH = [("viewpoint", "Hikes", "Looking up at the water"), ("abseil", "Abseiling",
 flt = "".join(f'<button type="button" data-filter="{c}" aria-pressed="{"true" if c == "All" else "false"}">{c}</button>' for c in ["All", "Waterfalls", "Hikes", "Abseiling"])
 figs = "".join(f'<figure data-cat="{c}"><a href="assets/img/{n}.webp" data-lb="{label}">{img(n)}</a><figcaption>{label}</figcaption></figure>' for n, c, label in PH)
 page("gallery.html", f"Gallery | {NAME}", "Photos and video of Sipi Falls, waterfall hikes and abseiling.",
-     phero("Gallery.", "Waterfalls, paths and ropes. Tap any photo to see it larger.")
+     phero("air-cliff", "The valley in", "pictures", "Waterfalls, paths and ropes. Tap any photo to see it larger.")
      + f'<section class="section flush"><div class="wrap"><div class="filters" role="group" aria-label="Filter photos">{flt}</div><div class="masonry" id="masonry">{figs}</div></div></section>'
      + f'<section class="section tint">{head("On the rope")}<div class="wrap film">{VIDEO}</div></section>'
      + '<dialog class="lb" id="lb" aria-label="Photo viewer"><img id="lbImg" src="assets/img/abseil.webp" alt=""><div><button type="button" data-step="-1">Previous</button><span id="lbCap"></span><button type="button" data-step="1">Next</button><button type="button" data-step="0">Close</button></div></dialog>'
@@ -294,8 +296,8 @@ page("gallery.html", f"Gallery | {NAME}", "Photos and video of Sipi Falls, water
 
 # ---------- about ----------
 page("about.html", f"About | {NAME}", f"{NAME} offers hiking and abseiling at the Sipi Falls in eastern Uganda.",
-     phero("Made for adventurers.", "Hiking and abseiling at the Sipi Falls, eastern Uganda.")
-     + f'<section class="section flush"><div class="wrap about-grid"><div><p class="big">{NAME} takes visitors hiking to the Sipi Falls and abseiling beside a waterfall in eastern Uganda.</p><p class="sm">Come on foot, or see the same cliff from a rope.</p></div><figure class="reveal">{img("stock-rest")}</figure></div></section>'
+     phero("stock-rest", "Made for", "adventurers", "Hiking and abseiling at the Sipi Falls, eastern Uganda.")
+     + f'<section class="section flush"><div class="wrap about-grid"><div><p class="big">{NAME} takes visitors hiking to the Sipi Falls and abseiling beside a waterfall in eastern Uganda.</p><p class="sm">Come on foot, or see the same cliff from a rope.</p></div><figure class="reveal">{img("viewpoint")}</figure></div></section>'
      + f'<section class="section flush">'
      + split(0, "", "On foot", "The walk in", "Walk through the valley, along red paths and green slopes, and discover the beauty of Sipi Falls.", [], "path", btn("See the hikes", "tours.html", "dark"))
      + split(1, "", "On the rope", "The way down", "See the waterfall from a thrilling new angle on the rope, with the water right beside you.", [], "upside-down", btn("See abseiling", "tours.html#abseiling", "dark"))
@@ -303,8 +305,8 @@ page("about.html", f"About | {NAME}", f"{NAME} offers hiking and abseiling at th
 
 # ---------- contact and booking ----------
 page("contact.html", f"Contact | {NAME}", f"Call or WhatsApp {NUM} to book a Sipi Falls hike or abseiling.",
-     phero("Come to Sipi.", "Call or message us. Tell us when you want to come and what you want to do.") + enquire("stock-family") + mapblock())
+     phero("stock-family", "Come to", "Sipi", "Call or message us. Tell us when you want to come and what you want to do.") + enquire("air-orbit") + mapblock())
 page("book.html", f"Book a trip | {NAME}", "Choose your trip and date, then send it on WhatsApp.",
-     phero("Book a trip.", "Fill this in and send it on WhatsApp. We will agree the price, meeting point and time with you.")
+     phero("air-valley", "Book a", "trip", "Fill this in and send it on WhatsApp. We will agree the price, meeting point and time with you.")
      + f'<section class="section flush"><div class="wrap book">{form()}<aside class="talk"><h2>Prefer to talk?</h2><p>Call or send a WhatsApp message.</p><a href="{CALL}">Call {NUM}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp {NUM}</a><p>Sipi, eastern Uganda</p></aside></div></section>')
 print("built")

@@ -118,7 +118,10 @@
       gsap.to('.hero-in', { yPercent: -22, opacity: .15, ease: 'none', scrollTrigger: scrub('.hero', 'top top', 'bottom top') });
       gsap.to('.hero video', { scale: 1.18, ease: 'none', scrollTrigger: scrub('.hero', 'top top', 'bottom top') });
     }
-    if ($('.page-hero')) gsap.from('.page-hero .wrap > *', { y: 60, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out' });
+    if ($('.page-hero')) {
+      gsap.from('.page-hero .wrap > *', { y: 60, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out' });
+      gsap.fromTo('.page-hero > img', { scale: 1.2 }, { scale: 1, duration: 2.2, ease: 'power3.out' });
+    }
 
     /* sections */
     each('.polas figure', function (f) {

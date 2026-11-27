@@ -31,7 +31,8 @@ After the hero: photo collage (`memories()`, idea from travelworldescape.com). "
 
 ## Heroes, motion and map (Kyle, 27 Nov, latest)
 - Home hero: giant "Sipi" over the drone video. Do not change.
-- Every inner page: the Hass-site page top (`phero()`: big heading left, short line right, light background).
+- Every inner page: the Hass-site hero (`phero()`: full photo, headline bottom left, second line yellow, two
+  buttons). The text-only page top was not what Kyle meant.
   Kyle rejected picture heroes, pill-shaped photo columns, the glass card and a scrolling word strip.
 - Map: tourist map of Uganda copying tourisme-sumene-artense.com (photo card left; contour rings, halo, district
   and region borders, lakes, town dots, round icon pins right). `mapblock()`; data from `python tools/map_data.py`
