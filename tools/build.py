@@ -30,10 +30,26 @@ ALT = {
 def ver(name):  # changes when the file changes, so browsers never keep an old copy
     return name + "?v=" + hashlib.md5(open(os.path.join(ROOT, name), "rb").read()).hexdigest()[:8]
 
-def img(n, cls="", lazy=True):
+SMALL = (480, 960)  # extra widths so phones never download the full picture
+
+def variant(n, w):
+    """Path of a w-pixel-wide copy of a picture, made if missing or older than the original."""
+    src, out = (os.path.join(ROOT, "assets", "img", p) for p in (n + ".webp", f"w/{n}-{w}.webp"))
+    if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        im = Image.open(src)
+        im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(out, quality=70, method=6)
+    return f"assets/img/w/{n}-{w}.webp"
+
+HALF = "(max-width:1000px) 100vw, 50vw"
+
+def img(n, cls="", lazy=True, sizes="100vw"):
     w, h = Image.open(os.path.join(ROOT, "assets", "img", n + ".webp")).size
-    extra = (' loading="lazy"' if lazy else ' fetchpriority="high"') + (f' class="{cls}"' if cls else "")
-    return f'<img src="assets/img/{n}.webp" alt="{ALT[n]}" width="{w}" height="{h}"{extra}>'
+    full = ver(f"assets/img/{n}.webp")
+    made = [(ver(variant(n, x)), x) for x in SMALL if w > x * 1.15]
+    srcset = f' srcset="{", ".join(f"{u} {x}w" for u, x in made + [(full, w)])}" sizes="{sizes}"' if made else ""
+    extra = (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + (f' class="{cls}"' if cls else "")
+    return f'<img src="{full}"{srcset} alt="{ALT[n]}" width="{w}" height="{h}"{extra}>'
 
 def wa(text=""):
     return WA + ("?text=" + quote(text) if text else "")
@@ -164,7 +180,7 @@ def enquire(pic="air-valley"):
 def split(i, sid, kind, name, text, pts, pic, actions, level="h2"):
     li = "".join(f"<li>{p}</li>" for p in pts)
     ul = f"<ul>{li}</ul>" if pts else ""
-    return f'<article class="split{" flip" if i % 2 else ""}"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="split-ph">{img(pic)}</div><div class="split-tx"><p class="kind">{kind}</p><{level}>{name}</{level}><p>{text}</p>{ul}<div class="actions">{actions}</div></div></article>'
+    return f'<article class="split{" flip" if i % 2 else ""}"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="split-ph">{img(pic, sizes=HALF)}</div><div class="split-tx"><p class="kind">{kind}</p><{level}>{name}</{level}><p>{text}</p>{ul}<div class="actions">{actions}</div></div></article>'
 
 VIDEO = '<video controls preload="none" playsinline poster="assets/img/flag-abseil.webp" aria-label="Video of an abseiler with the Uganda flag in front of a waterfall"><source src="assets/video/flag-abseil.mp4" type="video/mp4"></video>'
 STEPS = [("Message", "Message us on WhatsApp, or call, to start planning."), ("Choose", "Choose the hike, abseiling or both for your visit."),
@@ -201,12 +217,12 @@ def mapblock():
         on = "true" if not i else "false"
         svg = f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[icon]}</svg>'
         pins += f'<button type="button" class="pin" style="left:{left:.2f}%;top:{top:.2f}%" data-i="{i}" aria-pressed="{on}" aria-label="{n}"><i>{svg}</i><span>{n}</span></button>'
-        items += f'<li><button type="button" data-i="{i}" aria-pressed="{on}" data-name="{n}" data-text="{t}" data-pic="assets/img/{pic}.webp">{svg}{n}</button></li>'
+        items += f'<li><button type="button" data-i="{i}" aria-pressed="{on}" data-name="{n}" data-text="{t}" data-pic="{ver(variant(pic, 480))}">{svg}{n}</button></li>'
     n, _, _, icon, pic, t = PLACES[0]
     go = "https://www.google.com/maps/dir/?api=1&destination=1.33076,34.37428"
     return f'''<section class="mapsec" id="map">
   <div class="map-side">
-    <div class="map-photo"><img id="placePic" src="assets/img/{pic}.webp" alt="" loading="lazy"></div>
+    <div class="map-photo"><img id="placePic" src="{ver(variant(pic, 480))}" alt="" loading="lazy" decoding="async"></div>
     <h2>Tourist map<b>of Uganda</b></h2>
     <div class="place" aria-live="polite"><span class="badge" id="placeIcon"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[icon]}</svg></span><div><h3 id="placeName">{n}</h3><p id="placeText">{t}</p><a href="{go}" target="_blank" rel="noopener">Directions to Sipi</a></div></div>
     <ul class="places">{items}</ul>
@@ -223,14 +239,14 @@ def mapblock():
 </section>'''
 
 def memories():
-    shots = "".join(f"<figure>{img(n)}</figure>" for n in ["first-fall", "upside-down", "path", "third-fall", "group"])
+    shots = "".join(f"<figure>{img(n, sizes='(max-width:1000px) 42vw, 260px')}</figure>" for n in ["first-fall", "upside-down", "path", "third-fall", "group"])
     return f'''<section class="memories">
   <div class="wrap memories-in"><div class="polas">{shots}</div>
   <div class="memories-tx"><h2>Every <mark>memory</mark> here is different. The next one could be yours.</h2><div class="actions">{btn("Choose your trip", "tours.html", "dark")}</div></div></div>
 </section>'''
 
 def journey():
-    items = "".join(f"<li><b>{i + 1}</b><div>{img(p)}<h3>{a}</h3><p>{t}</p></div></li>" for i, ((a, t), p) in enumerate(zip(STEPS, ["path", "ropes", "group", "viewpoint"])))
+    items = "".join(f"<li><b>{i + 1}</b><div>{img(p, sizes='(max-width:1000px) 80vw, 25vw')}<h3>{a}</h3><p>{t}</p></div></li>" for i, ((a, t), p) in enumerate(zip(STEPS, ["path", "ropes", "group", "viewpoint"])))
     start = btn("Start on WhatsApp", wa(f"Hello {NAME}, I would like to plan a visit."))
     return f'''<section class="journey section">
   <div class="heading wrap"><h2>How booking works</h2><p>Four easy steps from your first message to the water.</p></div>
@@ -243,8 +259,8 @@ def journey():
 
 # ---------- home ----------
 tabs = "".join(f'<button type="button" role="tab" id="t{i}" aria-controls="p{i}" aria-selected="{"true" if not i else "false"}" aria-label="{t[2]}"></button>' for i, t in enumerate(TRIPS))
-panels = "".join(f'<div class="slide" id="p{i}" role="tabpanel" aria-labelledby="t{i}"><div class="split-ph">{img(p)}</div><div class="split-tx"><p class="kind">{kind}</p><h3>{name}</h3><p>{text}</p><div class="actions">{btn("See this trip", f"tours.html#{sid}", "dark")}</div></div></div>' for i, (sid, kind, name, text, _, p) in enumerate(TRIPS))
-tiles = "".join(f'<a class="tile" href="tours.html#{sid}"><span><small>{kind}</small><b>{name}</b></span>{img(p)}</a>' for sid, kind, name, _, _, p in TRIPS)
+panels = "".join(f'<div class="slide" id="p{i}" role="tabpanel" aria-labelledby="t{i}"><div class="split-ph">{img(p, sizes=HALF)}</div><div class="split-tx"><p class="kind">{kind}</p><h3>{name}</h3><p>{text}</p><div class="actions">{btn("See this trip", f"tours.html#{sid}", "dark")}</div></div></div>' for i, (sid, kind, name, text, _, p) in enumerate(TRIPS))
+tiles = "".join(f'<a class="tile" href="tours.html#{sid}"><span><small>{kind}</small><b>{name}</b></span>{img(p, sizes="(max-width:1000px) 50vw, 25vw")}</a>' for sid, kind, name, _, _, p in TRIPS)
 ROPE = [("Helmet on", "Get ready for an exciting descent."), ("Clip in", "Fix on to the rope and ask anything first."), ("Lean back", "Take a breath and enjoy the view."), ("Come down", "Feel the water and the thrill as you descend.")]
 home = f'''<section class="hero">
   <video id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-wide.webp" data-wide="assets/video/hero-wide.mp4" data-tall="assets/video/hero-tall.mp4" data-tall-poster="assets/img/hero-tall.webp" aria-label="Drone footage of Sipi Falls"></video>
@@ -266,7 +282,7 @@ home = f'''<section class="hero">
 {mapblock()}
 <section class="section">
   {head("On the trail", "Photos and video sent by the Sipi Valley team.")}
-  <div class="wrap trail"><figure class="trail-video">{VIDEO}</figure>{img("path")}{img("viewpoint")}{img("group")}{img("upside-down")}</div>
+  <div class="wrap trail"><figure class="trail-video">{VIDEO}</figure>{"".join(img(n, sizes="(max-width:600px) 50vw, 25vw") for n in ["path", "viewpoint", "group", "upside-down"])}</div>
   <p class="center">{btn("Open the gallery", "gallery.html", "line")}</p>
 </section>
 {journey()}
@@ -278,7 +294,7 @@ BRING = [("Shoes with grip", "Paths near waterfalls can be wet and slippery."), 
 rows = "".join(split(i, sid, kind, name, text, pts, pic, btn("Ask about this", wa(f"Hello {NAME}, I would like to ask about: {name}.")) + btn("Book", "book.html", "line")) for i, (sid, kind, name, text, pts, pic) in enumerate(TRIPS))
 page("tours.html", f"Tours | {NAME}", "Hikes to the first, second and third Sipi waterfalls, and abseiling. Ask for prices on WhatsApp.",
      phero("air-orbit", "Pick your", "trip", "Hike to any of the three waterfalls, or come down beside one on a rope.")
-     + f'<section class="section flush">{rows}</section><section class="section tint">{head("Before you come")}<div class="wrap before"><figure class="reveal">{img("stock-hiker")}</figure>{numbered(BRING)}</div></section>' + enquire())
+     + f'<section class="section flush">{rows}</section><section class="section tint">{head("Before you come")}<div class="wrap before"><figure class="reveal">{img("stock-hiker", sizes=HALF)}</figure>{numbered(BRING)}</div></section>' + enquire())
 
 # ---------- gallery ----------
 PH = [("viewpoint", "Hikes", "Looking up at the water"), ("abseil", "Abseiling", "Flying on the rope"), ("air-cliff", "Waterfalls", "The falls from the air"),
@@ -286,7 +302,7 @@ PH = [("viewpoint", "Hikes", "Looking up at the water"), ("abseil", "Abseiling",
       ("third-fall", "Waterfalls", "Third waterfall"), ("upside-down", "Abseiling", "Upside down"), ("first-fall", "Waterfalls", "First waterfall"),
       ("air-valley", "Waterfalls", "Falls and farmland"), ("group", "Hikes", "A group at the falls"), ("air-orbit", "Waterfalls", "Cliff and water")]
 flt = "".join(f'<button type="button" data-filter="{c}" aria-pressed="{"true" if c == "All" else "false"}">{c}</button>' for c in ["All", "Waterfalls", "Hikes", "Abseiling"])
-figs = "".join(f'<figure data-cat="{c}"><a href="assets/img/{n}.webp" data-lb="{label}">{img(n)}</a><figcaption>{label}</figcaption></figure>' for n, c, label in PH)
+figs = "".join(f'<figure data-cat="{c}"><a href="assets/img/{n}.webp" data-lb="{label}">{img(n, sizes="(max-width:600px) 100vw, (max-width:1000px) 50vw, 400px")}</a><figcaption>{label}</figcaption></figure>' for n, c, label in PH)
 page("gallery.html", f"Gallery | {NAME}", "Photos and video of Sipi Falls, waterfall hikes and abseiling.",
      phero("air-cliff", "The valley in", "pictures", "Waterfalls, paths and ropes. Tap any photo to see it larger.")
      + f'<section class="section flush"><div class="wrap"><div class="filters" role="group" aria-label="Filter photos">{flt}</div><div class="masonry" id="masonry">{figs}</div></div></section>'
@@ -297,7 +313,7 @@ page("gallery.html", f"Gallery | {NAME}", "Photos and video of Sipi Falls, water
 # ---------- about ----------
 page("about.html", f"About | {NAME}", f"{NAME} offers hiking and abseiling at the Sipi Falls in eastern Uganda.",
      phero("stock-rest", "Made for", "adventurers", "Hiking and abseiling at the Sipi Falls, eastern Uganda.")
-     + f'<section class="section flush"><div class="wrap about-grid"><div><p class="big">{NAME} takes visitors hiking to the Sipi Falls and abseiling beside a waterfall in eastern Uganda.</p><p class="sm">Come on foot, or see the same cliff from a rope.</p></div><figure class="reveal">{img("viewpoint")}</figure></div></section>'
+     + f'<section class="section flush"><div class="wrap about-grid"><div><p class="big">{NAME} takes visitors hiking to the Sipi Falls and abseiling beside a waterfall in eastern Uganda.</p><p class="sm">Come on foot, or see the same cliff from a rope.</p></div><figure class="reveal">{img("viewpoint", sizes=HALF)}</figure></div></section>'
      + f'<section class="section flush">'
      + split(0, "", "On foot", "The walk in", "Walk through the valley, along red paths and green slopes, and discover the beauty of Sipi Falls.", [], "path", btn("See the hikes", "tours.html", "dark"))
      + split(1, "", "On the rope", "The way down", "See the waterfall from a thrilling new angle on the rope, with the water right beside you.", [], "upside-down", btn("See abseiling", "tours.html#abseiling", "dark"))

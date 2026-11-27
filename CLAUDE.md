@@ -54,6 +54,10 @@ After the hero: photo collage (`memories()`, idea from travelworldescape.com). "
 - Main wording from Perplexity (27 Nov 2026, Kyle approved), edited to drop guide and safety claims.
   Bring list, map text and bullet points are Claude's: client to confirm.
 
+## Speed
+`img()` in build.py makes 480/960px copies in `assets/img/w/` and writes `srcset`; pass `sizes=` for any picture
+not shown full width. `vercel.json` caches `/assets` for a week.
+
 ## Run
 `python -m http.server 8140`, then http://localhost:8140
 

@@ -147,10 +147,10 @@
     arrive('.steps li', { y: 50, opacity: 0, duration: .9, stagger: .12, ease: 'expo.out' }, '.steps');
     arrive('.trail > *', { scale: .85, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out' }, '.trail');
     each('.split', function (row) {
-      gsap.from(row.querySelector('.split-ph'), { clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: row, start: 'top 75%', once: true } });
+      gsap.from(row.querySelector('.split-ph'), { clipPath: 'inset(0 0 100% 0)', duration: .8, ease: 'power3.out', scrollTrigger: { trigger: row, start: 'top 95%', once: true } });
       gsap.from(row.querySelector('.split-tx').children, { y: 40, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: row, start: 'top 65%', once: true } });
     });
-    arrive('.reveal', { clipPath: 'inset(0 100% 0 0)', duration: 1.4, ease: 'expo.inOut' });
+    arrive('.reveal', { clipPath: 'inset(0 100% 0 0)', duration: .8, ease: 'power3.out' });
     var again, remeasure = function () { clearTimeout(again); again = setTimeout(function () { ST.refresh(); }, 150); };
     window.addEventListener('load', remeasure);
     each('img[loading="lazy"]', function (im) { if (!im.complete) im.addEventListener('load', remeasure, { once: true }); });
