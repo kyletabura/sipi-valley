@@ -29,6 +29,13 @@ place chips and card; "Hike the falls + Abseil" with stepped numbers.
 After the hero: photo collage (`memories()`, idea from travelworldescape.com). "How booking works" is
 `journey()`: photo cards on a rope line. Kyle called the plain numbered circles basic.
 
+## Heroes and motion (Kyle, 27 Nov)
+Every page has its own hero (`hero_*()` in build.py; home is a giant word over video like vita-travel). Never make
+them identical again. GSAP + ScrollTrigger from cdnjs; animations live in one block in `main.js`. Content must
+stay visible without GSAP. Form boxes are rounded.
+Stock photos (Black people only): Magnific 39590141 (premium), 5223506, 5223524, 5223520, in `stock-*.webp`.
+Footer names where stock is used; keep it true.
+
 ## Map
 `mapblock()` in `tools/build.py` (home and contact). Kyle liked the map on tourisme-sumene-artense.com.
 Positions from OpenStreetMap (First, Simba, Ngasire, Chebukoch falls; Sipi village). Client must confirm which
@@ -38,7 +45,7 @@ they call "second" and "third", and the meeting point. Leaflet 1.9.4 from unpkg,
 - Client's own: 9 photos and the flag abseil video (WhatsApp, 25 Nov 2026).
 - Magnific stock drone footage of Sipi Falls (real location, no people): items 5916410, 1106723, 1101044.
   Used for `hero-*.mp4`, `hero-*.webp`, `air-*.webp`. The footer says these are stock; keep that line.
-- No AI images. Any stock people must be Black.
+- No AI images. Any stock people must be Black. Never present stock people as the client's guests.
 
 ## Build
 - Pages are GENERATED: edit `tools/build.py`, run `python tools/build.py`. Never edit the HTML.

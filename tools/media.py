@@ -58,3 +58,9 @@ still(os.path.join(VID, "hero-tall.mp4"), 0, "hero-tall")
 still(os.path.join(STOCK, "1106723.mp4"), 15, "air-orbit")
 still(os.path.join(STOCK, "1101044.mp4"), 12, "air-cliff")
 still(os.path.join(STOCK, "5916410.mp4"), 10, "air-valley")
+
+# ---------- Magnific stock photos (Black hikers only) in assets/src/stock-photos ----------
+for item, name in [("39590141", "stock-family"), ("5223506", "stock-view"), ("5223524", "stock-hiker"), ("5223520", "stock-rest")]:
+    im = Image.open(os.path.join(SRC, "stock-photos", item + ".jpg")).convert("RGB")
+    im.thumbnail((1920, 1920))
+    save(im, name)
