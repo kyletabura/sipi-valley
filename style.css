@@ -229,6 +229,9 @@ button{cursor:pointer}
 .enquiry input,.enquiry select,.enquiry textarea{width:100%;min-width:0;min-height:52px;padding:12px 20px;border:1.5px solid var(--rule);border-radius:999px;background:var(--paper);font-weight:400;font-size:16px;transition:border-color .25s,box-shadow .25s}
 .enquiry input:focus,.enquiry select:focus,.enquiry textarea:focus{border-color:var(--deep);box-shadow:0 0 0 4px var(--rule)}
 .enquiry textarea{resize:vertical;border-radius:22px}
+/* iPhone gives date boxes a fixed built-in width that pushes past the form: drop it so they size like the others */
+.enquiry input[type="date"]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;height:52px;line-height:1.5;text-align:left}
+.enquiry input[type="date"]::-webkit-date-and-time-value{text-align:left;min-height:1.5em;margin:0}
 .enquiry .note{color:var(--muted);font-size:14px}
 .msg{font-weight:700;font-size:15px}
 .msg:empty{display:none}

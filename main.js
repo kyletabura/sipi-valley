@@ -8,7 +8,9 @@
   var nav = $('#nav'), float = $('.wa-float'), foot = $('.foot');
   function onScroll() {
     nav.classList.toggle('stuck', window.scrollY > 40);
-    float.classList.toggle('show', window.scrollY > window.innerHeight * .6 && foot.getBoundingClientRect().top > window.innerHeight);
+    var form = $('#enquiry'), r = form && form.getBoundingClientRect();
+    var onForm = !!r && r.top < window.innerHeight && r.bottom > 0; /* never cover the form's send button */
+    float.classList.toggle('show', !onForm && window.scrollY > window.innerHeight * .6 && foot.getBoundingClientRect().top > window.innerHeight);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
