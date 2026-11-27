@@ -8,7 +8,7 @@ Goal: bookings by WhatsApp, form or call. Client lead L029 in the Sanyu CRM.
 - Offers: hiking the Sipi Falls (their photos label a first, second and third waterfall) and abseiling.
 - No prices, durations, heights, reviews, years, guide names, email or meeting point given.
 - No logo given: the header uses the name as text; `assets/favicon.svg` is a stand-in.
-- The rope steps and "before you come" tips are general advice written by Claude: client to confirm.
+- The rope steps and "before you come" tips are general advice: client to confirm.
 - OPEN: the WhatsApp profile name is "sipifallstrekkers.com". That site is branded "Sipi Falls Trekkers" with
   other phone numbers. Not confirmed as theirs, so nothing was taken from it. Kyle to ask.
 
@@ -19,6 +19,11 @@ Kyle rejected a first version that copied the Hass design. Keep this one origina
   Their font is Proxima Nova (paid); we use Figtree. Swap only if Kyle supplies a Proxima Nova licence.
 - privateexplorers.com: ways to explore, numbered picture band, booking steps, enquiry block.
 Kept from his standing rules: multi-page, phone menu, "Request a call back" footer form, footer credit.
+
+## Colours and Vita ideas
+Kyle disliked an orange palette: use the first version's forest green `#0a2a20`, sage `#b4d3c3`, mist `#f0f4ef`
+and helmet yellow `#ffc531` (dark text on yellow). From vita-travel.webflow.io: wide dark map with big heading,
+place chips and card; "Hike the falls + Abseil" with stepped numbers.
 
 ## Map
 `mapblock()` in `tools/build.py` (home and contact). Kyle liked the map on tourisme-sumene-artense.com.
@@ -35,7 +40,8 @@ they call "second" and "third", and the meeting point. Leaflet 1.9.4 from unpkg,
 - Pages are GENERATED: edit `tools/build.py`, run `python tools/build.py`. Never edit the HTML.
 - `style.css` and `main.js` are hand-written.
 - `python tools/media.py` remakes pictures and video from `assets/src` (gitignored; needs ffmpeg, Pillow).
-- Wording was written by Claude: Perplexity was blocked by the permission check on 27 Nov 2026.
+- Main wording from Perplexity (27 Nov 2026, Kyle approved), edited to drop guide and safety claims.
+  Bring list, map text and bullet points are Claude's: client to confirm.
 
 ## Run
 `python -m http.server 8140`, then http://localhost:8140

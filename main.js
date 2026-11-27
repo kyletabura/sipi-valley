@@ -94,7 +94,10 @@
       $('#placeName').textContent = picks[i].querySelector('span').textContent;
       $('#placeText').textContent = picks[i].dataset.text;
       pins.forEach(function (p, n) { p.getElement().firstChild.classList.toggle('on', n === i); p.setZIndexOffset(n === i ? 500 : 0); });
-      if (map && move) map.setView([+picks[i].dataset.lat, +picks[i].dataset.lon], 16, { animate: !still });
+      if (map && move) {
+        var to = [+picks[i].dataset.lat, +picks[i].dataset.lon];
+        if (still) map.setView(to, 16); else map.flyTo(to, 16, { duration: 1.6 });
+      }
     };
     picks.forEach(function (b, i) { b.addEventListener('click', function () { choose(i, true); }); });
     var draw = function () {
@@ -102,7 +105,8 @@
       map = L.map(mapEl, { scrollWheelZoom: false, dragging: !L.Browser.mobile });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
       var points = picks.map(function (b) { return [+b.dataset.lat, +b.dataset.lon]; });
-      map.fitBounds(points, { padding: [48, 48] });
+      /* on wide screens keep every pin clear of the card and the chips */
+      map.fitBounds(points, window.innerWidth > 1000 ? { paddingTopLeft: [480, 110], paddingBottomRight: [80, 150] } : { padding: [48, 48] });
       pins = points.map(function (p, i) {
         return L.marker(p, { icon: L.divIcon({ className: '', html: '<span class="pin">' + (i + 1) + '</span>', iconSize: [34, 34] }), title: picks[i].querySelector('span').textContent })
           .addTo(map).on('click', function () { choose(i, false); });

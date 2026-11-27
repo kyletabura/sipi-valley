@@ -37,13 +37,13 @@ def btn(label, href, kind="solid"):
 
 # ---------- copy: only what the client's chat and photos show ----------
 TRIPS = [  # id, kind, name, text, points, picture
-    ("first", "Waterfall hike", "First waterfall", "Walk out to the first of the Sipi Falls, where the water drops into a cloud of its own spray. Stop, look up and take your photo.",
+    ("first", "Waterfall hike", "First waterfall", "Meet the first waterfall on a hike through Sipi's green landscape. Pause, take photos and enjoy the sound of falling water.",
      ["A hike to the first fall", "Cliffs, mist and green growth", "Ask us about the walk"], "first-fall"),
-    ("second", "Waterfall hike", "Second waterfall", "The second fall comes over the edge in broad white streams. In these photos a rainbow sits right across the spray.",
+    ("second", "Waterfall hike", "Second waterfall", "Carry on to the second waterfall, where mist fills the air. When the sun shines, a rainbow may appear in the spray.",
      ["A hike to the second fall", "Wide water over dark rock", "Bring a camera"], "second-fall"),
-    ("third", "Waterfall hike", "Third waterfall", "At the third fall a single thin column pours past an orange cliff and lands among bright green rocks.",
+    ("third", "Waterfall hike", "Third waterfall", "The third waterfall drops past a striking orange cliff. Stand close and feel the power of the water as it falls into the valley below.",
      ["A hike to the third fall", "A tall cliff and an open view", "Wear shoes with grip"], "third-fall"),
-    ("abseiling", "On the rope", "Abseiling", "Leave the path and take to the rope. Helmet on, you come down the rock face with the waterfall beside you.",
+    ("abseiling", "On the rope", "Abseiling", "Try abseiling beside a waterfall for an unforgettable view of Sipi. Come down on the rope as the water rushes past.",
      ["Abseiling beside a waterfall", "Helmets and ropes", "Tell us if it is your first time"], "ropes"),
 ]
 NEEDS = ["Waterfall hike", "Abseiling", "Hike and abseil", "Not sure yet"]
@@ -96,7 +96,7 @@ def page(file, title, desc, main):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#10231c">
+<meta name="theme-color" content="#0a2a20">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="assets/img/hero-wide.webp">
@@ -144,7 +144,7 @@ def form():
 def enquire(pic="air-valley"):
     return f'''<section class="enquire">{img(pic)}
   <div class="wrap enquire-in">
-    <div><h2>Plan your visit</h2><p>Tell us your date and the number of people. Ask about prices, meeting point and timing.</p>
+    <div><h2>Plan your visit</h2><p>Tell us your preferred date and how many people are coming. Ask about the price, meeting point and timing so we can help you plan.</p>
       <dl><div><dt>Call</dt><dd><a href="{CALL}">{NUM}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="{WA}" target="_blank" rel="noopener">{NUM}</a></dd></div><div><dt>Where</dt><dd>Sipi, eastern Uganda</dd></div></dl></div>
     {form()}
   </div>
@@ -156,8 +156,8 @@ def split(i, sid, kind, name, text, pts, pic, actions, level="h2"):
     return f'<article class="split{" flip" if i % 2 else ""}"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="split-ph">{img(pic)}</div><div class="split-tx"><p class="kind">{kind}</p><{level}>{name}</{level}><p>{text}</p>{ul}<div class="actions">{actions}</div></div></article>'
 
 VIDEO = '<video controls preload="none" playsinline poster="assets/img/flag-abseil.webp" aria-label="Video of an abseiler with the Uganda flag in front of a waterfall"><source src="assets/video/flag-abseil.mp4" type="video/mp4"></video>'
-STEPS = [("Message", "Say hello on WhatsApp, or call, and tell us you want to visit."), ("Choose", "Pick a waterfall hike, abseiling or both."),
-         ("Agree", "Settle the date, price, meeting point and number of people."), ("Come", "Meet us in Sipi and set off for the water.")]
+STEPS = [("Message", "Message us on WhatsApp, or call, to start planning."), ("Choose", "Choose the hike, abseiling or both for your visit."),
+         ("Agree", "Agree the details that suit your group."), ("Come", "Come ready for a memorable day in Sipi.")]
 def numbered(items, cls="steps"):
     return f'<ol class="{cls}">' + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in items) + "</ol>"
 
@@ -174,32 +174,34 @@ def mapblock():
     n, _, _, t = PLACES[0]
     directions = btn("Get directions to Sipi", "https://www.google.com/maps/dir/?api=1&destination=1.33076,34.37428", "dark")
     return f'''<section class="mapsec" id="map">
-  <div class="map-side"><h2>Find the falls</h2><p>Tap a place to see where it is.</p><ol class="places">{items}</ol>
-    <div class="place" aria-live="polite"><h3 id="placeName">{n}</h3><p id="placeText">{t}</p></div>
-    <div class="actions">{directions}</div></div>
-  <div class="map-box"><div id="sipiMap" role="region" aria-label="Map of waterfalls around Sipi"><p>The map loads here. <a href="https://www.openstreetmap.org/#map=15/1.3349/34.3850" target="_blank" rel="noopener">Open it on OpenStreetMap</a></p></div></div>
+  <div class="wrap map-head"><h2>Explore by waterfall</h2><p>Pick a place to fly to it on the map. Ask us which falls your hike takes in.</p></div>
+  <div class="map-wrap">
+    <div class="map-box"><div id="sipiMap" role="region" aria-label="Map of waterfalls around Sipi"><p>The map loads here. <a href="https://www.openstreetmap.org/#map=15/1.3349/34.3850" target="_blank" rel="noopener">Open it on OpenStreetMap</a></p></div></div>
+    <ol class="places">{items}</ol>
+    <div class="place" aria-live="polite"><h3 id="placeName">{n}</h3><p id="placeText">{t}</p>{directions}</div>
+  </div>
 </section>'''
 
 # ---------- home ----------
 tabs = "".join(f'<button type="button" role="tab" id="t{i}" aria-controls="p{i}" aria-selected="{"true" if not i else "false"}" aria-label="{t[2]}"></button>' for i, t in enumerate(TRIPS))
 panels = "".join(f'<div class="slide" id="p{i}" role="tabpanel" aria-labelledby="t{i}"><div class="split-ph">{img(p)}</div><div class="split-tx"><p class="kind">{kind}</p><h3>{name}</h3><p>{text}</p><div class="actions">{btn("See this trip", f"tours.html#{sid}", "dark")}</div></div></div>' for i, (sid, kind, name, text, _, p) in enumerate(TRIPS))
 tiles = "".join(f'<a class="tile" href="tours.html#{sid}"><span><small>{kind}</small><b>{name}</b></span>{img(p)}</a>' for sid, kind, name, _, _, p in TRIPS)
-ROPE = [("Helmet on", "Start at the top with your helmet on."), ("Clip in", "Fix on to the rope and ask anything you like."), ("Lean back", "Step over the edge, one foot at a time."), ("Come down", "Take in the falls from a place few photos show.")]
+ROPE = [("Helmet on", "Get ready for an exciting descent."), ("Clip in", "Fix on to the rope and ask anything first."), ("Lean back", "Take a breath and enjoy the view."), ("Come down", "Feel the water and the thrill as you descend.")]
 home = f'''<section class="hero">
   <video id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-wide.webp" data-wide="assets/video/hero-wide.mp4" data-tall="assets/video/hero-tall.mp4" data-tall-poster="assets/img/hero-tall.webp" aria-label="Drone footage of Sipi Falls"></video>
   <button class="pause" id="pause" type="button" hidden>Pause video</button>
 </section>
 <section class="strip">
-  <div class="strip-tx"><h1>Walk to the Sipi Falls</h1><p>Waterfall hikes and abseiling in eastern Uganda.</p></div>
+  <div class="strip-tx"><h1>Chase the Sipi Falls</h1><p>Hike to the waterfalls and abseil beside them.</p></div>
   <a class="strip-book" href="{wa(f"Hello {NAME}, I would like to book a trip.")}" target="_blank" rel="noopener">Book on WhatsApp</a>
 </section>
 <section class="section">
-  {head("Explore Sipi", "Three waterfalls, red earth paths and a rope beside the water. Come on foot, and come down on the rope if you dare.")}
+  {head("Explore Sipi", "Walk into the green hills of eastern Uganda and discover the three waterfalls of Sipi. Feel the cool spray, hear the falls thunder and see the valley from a new angle.")}
   <div class="slides" id="slides">{panels}<div class="dots" role="tablist" aria-label="Highlights">{tabs}</div></div>
   <div class="tiles">{tiles}</div>
 </section>
 <section class="band">{img("abseil")}
-  <div class="wrap band-in"><div><h2>Come down beside the water</h2><p>Abseiling puts you on the same cliff you were just looking up at.</p><div class="actions">{btn("Ask about abseiling", wa(f"Hello {NAME}, I would like to ask about abseiling."))}</div></div>{numbered(ROPE, "rope")}</div>
+  <div class="wrap band-in"><div><h2>Hike the falls <span>+ Abseil</span></h2><p>Feel the spray, trust the rope and enjoy a thrilling descent beside the waterfall.</p><div class="actions">{btn("Ask about abseiling", wa(f"Hello {NAME}, I would like to ask about abseiling."))}</div></div>{numbered(ROPE, "rope")}</div>
 </section>
 {mapblock()}
 <section class="section">
@@ -235,9 +237,9 @@ page("gallery.html", f"Gallery | {NAME}", "Photos and video of Sipi Falls, water
 # ---------- about ----------
 page("about.html", f"About | {NAME}", f"{NAME} offers hiking and abseiling at the Sipi Falls in eastern Uganda.",
      phead("air-valley", "About us", "Hiking and abseiling at the Sipi Falls, eastern Uganda.")
-     + f'<section class="section">{head("Boots, rope and water", f"{NAME} takes visitors hiking to the Sipi Falls and abseiling beside the water.")}'
-     + split(0, "", "On foot", "The walk in", "The walk gives you the valley slowly: red paths, green slopes and the sound of water getting louder.", [], "path", btn("See the hikes", "tours.html", "dark"))
-     + split(1, "", "On the rope", "The way down", "The rope gives you the same cliff from a very different angle, with the waterfall right beside you.", [], "upside-down", btn("See abseiling", "tours.html#abseiling", "dark"))
+     + f'<section class="section">{head("Made for adventurers", f"{NAME} takes visitors hiking to the Sipi Falls and abseiling beside a waterfall in eastern Uganda.")}'
+     + split(0, "", "On foot", "The walk in", "Walk through the valley, along red paths and green slopes, and discover the beauty of Sipi Falls.", [], "path", btn("See the hikes", "tours.html", "dark"))
+     + split(1, "", "On the rope", "The way down", "See the waterfall from a thrilling new angle on the rope, with the water right beside you.", [], "upside-down", btn("See abseiling", "tours.html#abseiling", "dark"))
      + f'</section><section class="section tint">{head("How booking works")}<div class="wrap">{numbered(STEPS)}</div></section>' + enquire("air-cliff"))
 
 # ---------- contact and booking ----------
