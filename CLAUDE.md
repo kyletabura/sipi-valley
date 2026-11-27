@@ -29,17 +29,15 @@ place chips and card; "Hike the falls + Abseil" with stepped numbers.
 After the hero: photo collage (`memories()`, idea from travelworldescape.com). "How booking works" is
 `journey()`: photo cards on a rope line. Kyle called the plain numbered circles basic.
 
-## Heroes and motion (Kyle, 27 Nov)
-Every page has its own hero (`hero_*()` in build.py; home is a giant word over video like vita-travel). Never make
-them identical again. GSAP + ScrollTrigger from cdnjs; animations live in one block in `main.js`. Content must
-stay visible without GSAP. Form boxes are rounded.
-Stock photos (Black people only): Magnific 39590141 (premium), 5223506, 5223524, 5223520, in `stock-*.webp`.
-Footer names where stock is used; keep it true.
-
-## Map
-`mapblock()` in `tools/build.py` (home and contact). Kyle liked the map on tourisme-sumene-artense.com.
-Positions from OpenStreetMap (First, Simba, Ngasire, Chebukoch falls; Sipi village). Client must confirm which
-they call "second" and "third", and the meeting point. Leaflet 1.9.4 from unpkg, OSM tiles (keep attribution).
+## Heroes, motion and map (Kyle, 27 Nov, latest)
+- Home hero: giant "Sipi" over the drone video. Do not change.
+- Every inner page: the Hass-site page top (`phero()`: big heading left, short line right, light background).
+  Kyle rejected picture heroes, pill-shaped photo columns, the glass card and a scrolling word strip.
+- Map: a drawn map of Uganda (`mapblock()`, outline `tools/uganda.json` from OpenStreetMap, keep the credit).
+  Town positions are approximate. Home and Contact. No tile maps.
+- GSAP + ScrollTrigger from cdnjs; content must stay visible without them. Form boxes are rounded.
+- Stock photos (Black people only): Magnific 39590141 (premium), 5223524, 5223520, in `stock-*.webp`.
+  Footer names where stock is used; keep it true. `stock-view` is unused (a town shows behind the hiker).
 
 ## Pictures and video
 - Client's own: 9 photos and the flag abseil video (WhatsApp, 25 Nov 2026).

@@ -1,5 +1,5 @@
 """Writes the six pages. Edit text here, then run: python tools/build.py  (style.css and main.js are hand-written)."""
-import hashlib, os
+import hashlib, json, os
 from urllib.parse import quote
 from PIL import Image
 
@@ -63,7 +63,7 @@ def nav(file):
     left = "".join(link(*p) for p in PAGES[:3])
     right = "".join(link(*p) for p in PAGES[3:])
     menu = "".join(link(*p) for p in PAGES + [("book.html", "Book a trip")])
-    return f'''<header class="nav{" over" if file in ("index.html", "contact.html") else ""}" id="nav">
+    return f'''<header class="nav{" over" if file == "index.html" else ""}" id="nav">
   <button class="burger" id="open" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
   <nav class="nav-l" aria-label="Main">{left}</nav>
   <a class="brand" href="index.html" aria-label="{NAME}, home"><b>Sipi Valley</b><span>Adventures</span></a>
@@ -92,7 +92,7 @@ def footer():
     <nav aria-label="Footer">{links}</nav>
     <div><a href="{CALL}">{NUM}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><p>Sipi, eastern Uganda</p></div>
   </div>
-  <div class="wrap legal"><p>Aerial video and aerial pictures of Sipi Falls, and the hiker photos at the top of the About, Contact and Booking pages and on Tours: licensed stock from Magnific.</p><p>Website design by <a href="https://www.kyletabura.com" target="_blank" rel="noopener">Kyle Tabura</a>, <a href="https://www.kyletabura.com" target="_blank" rel="noopener">www.kyletabura.com</a></p></div>
+  <div class="wrap legal"><p>Aerial video and aerial pictures of Sipi Falls, and the hiker photos on the About, Contact and Tours pages: licensed stock from Magnific. Map outline: &copy; OpenStreetMap contributors.</p><p>Website design by <a href="https://www.kyletabura.com" target="_blank" rel="noopener">Kyle Tabura</a>, <a href="https://www.kyletabura.com" target="_blank" rel="noopener">www.kyletabura.com</a></p></div>
 </footer>'''
 
 def page(file, title, desc, main):
@@ -110,7 +110,7 @@ def page(file, title, desc, main):
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{ver("style.css")}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -135,25 +135,8 @@ def head(title, text=""):
     p = f"<p>{text}</p>" if text else ""
     return f'<div class="heading wrap"><h2>{title}</h2>{p}</div>'
 
-def hero_tours():
-    cols = "".join(f'<figure class="col">{img(p, lazy=False)}</figure>' for p in ["first-fall", "ropes", "second-fall"])
-    return f'''<section class="h-tours"><div class="wrap h-tours-in">
-  <div class="h-copy"><h1>Pick your trip</h1><p>Hike to any of the three waterfalls, or come down beside one on a rope.</p><div class="actions">{btn("Book a trip", "book.html")}</div></div>
-  <div class="h-cols">{cols}</div></div></section>'''
-
-def hero_gallery():
-    def row(names):
-        return '<div class="row">' + "".join(f'<img src="assets/img/{n}.webp" alt="">' for n in names * 2) + "</div>"
-    return f'''<section class="h-gallery"><div class="wrap h-copy"><h1>Gallery</h1><p>Waterfalls, paths and ropes. Tap any photo to see it larger.</p></div>
-  <div class="rows" aria-hidden="true">{row(["abseil", "air-cliff", "path", "upside-down"])}{row(["third-fall", "group", "air-valley", "viewpoint"])}</div></section>'''
-
-def hero_about():
-    return f'''<section class="h-about"><div class="wrap h-about-top"><h1>Made for adventurers</h1><p>Hiking and abseiling at the Sipi Falls, eastern Uganda.</p></div>
-  <figure class="grow">{img("stock-view", lazy=False)}</figure></section>'''
-
-def hero_contact():
-    return f'''<section class="h-contact">{img("stock-family", lazy=False)}<div class="wrap"><div class="glass"><h1>Come to Sipi</h1><p>Call or message us. Tell us when you want to come and what you want to do.</p>
-  <div class="actions">{btn("WhatsApp us", wa(f"Hello {NAME}, I would like to ask about a trip."))}{btn("Call " + NUM, CALL, "line")}</div></div></div></section>'''
+def phero(title, text):
+    return f'<section class="page-hero"><div class="wrap"><h1>{title}</h1><p>{text}</p></div></section>'
 
 def form():
     opts = "".join(f"<option>{v}</option>" for v in NEEDS)
@@ -187,24 +170,32 @@ STEPS = [("Message", "Message us on WhatsApp, or call, to start planning."), ("C
 def numbered(items, cls="steps"):
     return f'<ol class="{cls}">' + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in items) + "</ol>"
 
-# positions from OpenStreetMap (read 27 Nov 2026); which fall the client calls "second" and "third" is not confirmed
-PLACES = [  # name, lat, lon, text
-    ("First Fall", 1.33811, 34.37994, "The first of the Sipi Falls. Ask us about the walk to it."),
-    ("Simba Fall", 1.33715, 34.38477, "One of the falls near Sipi. Ask whether it is on your hike."),
-    ("Ngasire Fall", 1.33679, 34.38526, "One of the falls near Sipi. Ask whether it is on your hike."),
-    ("Chebukoch Fall", 1.33148, 34.39556, "A waterfall east of the village. Ask whether it is on your hike."),
-    ("Sipi village", 1.33076, 34.37428, "Head for Sipi, then ask us for the meeting point when you book."),
+# map of Uganda: outline from OpenStreetMap (tools/uganda.json); town positions are approximate public coordinates
+UG = json.load(open(os.path.join(ROOT, "tools", "uganda.json")))
+WEST, EAST = min(p[0] for p in UG), max(p[0] for p in UG)
+SOUTH, NORTH = min(p[1] for p in UG), max(p[1] for p in UG)
+PLACES = [  # name, lat, lon, label side, text
+    ("Sipi Falls", 1.338, 34.380, "up", "Our hikes and abseiling are here, on the slopes of Mount Elgon in eastern Uganda."),
+    ("Mbale", 1.080, 34.175, "down", "A large town near Sipi. Ask us how to travel up from here."),
+    ("Kampala", 0.348, 32.582, "up", "Coming from the capital? Ask us about the journey and the meeting point."),
+    ("Entebbe", 0.045, 32.445, "down", "Arriving by air? Tell us your date and ask how to reach Sipi."),
 ]
 def mapblock():
-    items = "".join(f'<li><button type="button" aria-pressed="{"true" if not i else "false"}" data-lat="{la}" data-lon="{lo}" data-text="{t}"><i>{i + 1}</i><span>{n}</span></button></li>' for i, (n, la, lo, t) in enumerate(PLACES))
-    n, _, _, t = PLACES[0]
-    directions = btn("Get directions to Sipi", "https://www.google.com/maps/dir/?api=1&destination=1.33076,34.37428", "dark")
-    return f'''<section class="mapsec" id="map">
-  <div class="wrap map-head"><h2>Explore by waterfall</h2><p>Pick a place to fly to it on the map. Ask us which falls your hike takes in.</p></div>
-  <div class="map-wrap">
-    <div class="map-box"><div id="sipiMap" role="region" aria-label="Map of waterfalls around Sipi"><p>The map loads here. <a href="https://www.openstreetmap.org/#map=15/1.3349/34.3850" target="_blank" rel="noopener">Open it on OpenStreetMap</a></p></div></div>
-    <ol class="places">{items}</ol>
-    <div class="place" aria-live="polite"><h3 id="placeName">{n}</h3><p id="placeText">{t}</p>{directions}</div>
+    pts = "L".join(f"{(x - WEST) * 100:.1f} {(NORTH - y) * 100:.1f}" for x, y in UG)
+    pins, items = "", ""
+    for i, (n, la, lo, side, t) in enumerate(PLACES):
+        left, top = (lo - WEST) / (EAST - WEST) * 100, (NORTH - la) / (NORTH - SOUTH) * 100
+        on = "true" if not i else "false"
+        pins += f'<button type="button" class="pin {side}{" main" if not i else ""}" style="left:{left:.2f}%;top:{top:.2f}%" data-i="{i}" aria-pressed="{on}" aria-label="{n}"><span>{n}</span></button>'
+        items += f'<li><button type="button" data-i="{i}" aria-pressed="{on}" data-name="{n}" data-text="{t}">{n}</button></li>'
+    directions = btn("Get directions to Sipi", "https://www.google.com/maps/dir/?api=1&destination=1.33076,34.37428")
+    return f'''<section class="mapsec section" id="map">
+  <div class="wrap map-in">
+    <div class="map-side"><h2>Find us in Uganda</h2><p>Pick a place on the map.</p><ul class="places">{items}</ul>
+      <div class="place" aria-live="polite"><h3 id="placeName">{PLACES[0][0]}</h3><p id="placeText">{PLACES[0][4]}</p></div>{directions}</div>
+    <div class="ug" style="aspect-ratio:{(EAST - WEST) * 100:.0f}/{(NORTH - SOUTH) * 100:.0f}">
+      <svg viewBox="0 0 {(EAST - WEST) * 100:.1f} {(NORTH - SOUTH) * 100:.1f}" role="img" aria-label="Map of Uganda"><path pathLength="1" d="M{pts}Z"/></svg>{pins}
+    </div>
   </div>
 </section>'''
 
@@ -227,10 +218,6 @@ def journey():
   <p class="center">{start}</p>
 </section>'''
 
-def ribbon():
-    words = "".join(f"<span>{w}</span>" for w in ["First fall", "Second fall", "Third fall", "Abseil"] * 2)
-    return f'<div class="ribbon" aria-hidden="true"><div class="ribbon-track">{words}</div></div>'
-
 # ---------- home ----------
 tabs = "".join(f'<button type="button" role="tab" id="t{i}" aria-controls="p{i}" aria-selected="{"true" if not i else "false"}" aria-label="{t[2]}"></button>' for i, t in enumerate(TRIPS))
 panels = "".join(f'<div class="slide" id="p{i}" role="tabpanel" aria-labelledby="t{i}"><div class="split-ph">{img(p)}</div><div class="split-tx"><p class="kind">{kind}</p><h3>{name}</h3><p>{text}</p><div class="actions">{btn("See this trip", f"tours.html#{sid}", "dark")}</div></div></div>' for i, (sid, kind, name, text, _, p) in enumerate(TRIPS))
@@ -245,7 +232,6 @@ home = f'''<section class="hero">
   <button class="pause" id="pause" type="button" hidden>Pause video</button>
 </section>
 {memories()}
-{ribbon()}
 <section class="section">
   {head("Explore Sipi", "Walk into the green hills of eastern Uganda and discover the three waterfalls of Sipi. Feel the cool spray, hear the falls thunder and see the valley from a new angle.")}
   <div class="slides" id="slides">{panels}<div class="dots" role="tablist" aria-label="Highlights">{tabs}</div></div>
@@ -268,8 +254,8 @@ page("index.html", f"{NAME} | Sipi Falls hikes and abseiling, Uganda", f"Hike to
 BRING = [("Shoes with grip", "Paths near waterfalls can be wet and slippery."), ("A rain jacket", "Spray and mountain weather can soak you."), ("Water and a snack", "Ask what is available where you will be walking."), ("Your questions", "Ask about price, timing, meeting point and fitness before you travel.")]
 rows = "".join(split(i, sid, kind, name, text, pts, pic, btn("Ask about this", wa(f"Hello {NAME}, I would like to ask about: {name}.")) + btn("Book", "book.html", "line")) for i, (sid, kind, name, text, pts, pic) in enumerate(TRIPS))
 page("tours.html", f"Tours | {NAME}", "Hikes to the first, second and third Sipi waterfalls, and abseiling. Ask for prices on WhatsApp.",
-     hero_tours()
-     + f'<section class="section">{rows}</section><section class="section tint">{head("Before you come")}<div class="wrap before"><figure class="reveal">{img("stock-rest")}</figure>{numbered(BRING)}</div></section>' + enquire())
+     phero("Pick your trip.", "Hike to any of the three waterfalls, or come down beside one on a rope.")
+     + f'<section class="section flush">{rows}</section><section class="section tint">{head("Before you come")}<div class="wrap before"><figure class="reveal">{img("stock-hiker")}</figure>{numbered(BRING)}</div></section>' + enquire())
 
 # ---------- gallery ----------
 PH = [("viewpoint", "Hikes", "Looking up at the water"), ("abseil", "Abseiling", "Flying on the rope"), ("air-cliff", "Waterfalls", "The falls from the air"),
@@ -279,23 +265,25 @@ PH = [("viewpoint", "Hikes", "Looking up at the water"), ("abseil", "Abseiling",
 flt = "".join(f'<button type="button" data-filter="{c}" aria-pressed="{"true" if c == "All" else "false"}">{c}</button>' for c in ["All", "Waterfalls", "Hikes", "Abseiling"])
 figs = "".join(f'<figure data-cat="{c}"><a href="assets/img/{n}.webp" data-lb="{label}">{img(n)}</a><figcaption>{label}</figcaption></figure>' for n, c, label in PH)
 page("gallery.html", f"Gallery | {NAME}", "Photos and video of Sipi Falls, waterfall hikes and abseiling.",
-     hero_gallery()
-     + f'<section class="section"><div class="wrap"><div class="filters" role="group" aria-label="Filter photos">{flt}</div><div class="masonry" id="masonry">{figs}</div></div></section>'
+     phero("Gallery.", "Waterfalls, paths and ropes. Tap any photo to see it larger.")
+     + f'<section class="section flush"><div class="wrap"><div class="filters" role="group" aria-label="Filter photos">{flt}</div><div class="masonry" id="masonry">{figs}</div></div></section>'
      + f'<section class="section tint">{head("On the rope")}<div class="wrap film">{VIDEO}</div></section>'
      + '<dialog class="lb" id="lb" aria-label="Photo viewer"><img id="lbImg" src="assets/img/abseil.webp" alt=""><div><button type="button" data-step="-1">Previous</button><span id="lbCap"></span><button type="button" data-step="1">Next</button><button type="button" data-step="0">Close</button></div></dialog>'
      + enquire())
 
 # ---------- about ----------
 page("about.html", f"About | {NAME}", f"{NAME} offers hiking and abseiling at the Sipi Falls in eastern Uganda.",
-     hero_about()
-     + f'<section class="section">{head("Boots, rope and water", f"{NAME} takes visitors hiking to the Sipi Falls and abseiling beside a waterfall in eastern Uganda.")}'
+     phero("Made for adventurers.", "Hiking and abseiling at the Sipi Falls, eastern Uganda.")
+     + f'<section class="section flush"><div class="wrap about-grid"><div><p class="big">{NAME} takes visitors hiking to the Sipi Falls and abseiling beside a waterfall in eastern Uganda.</p><p class="sm">Come on foot, or see the same cliff from a rope.</p></div><figure class="reveal">{img("stock-rest")}</figure></div></section>'
+     + f'<section class="section flush">'
      + split(0, "", "On foot", "The walk in", "Walk through the valley, along red paths and green slopes, and discover the beauty of Sipi Falls.", [], "path", btn("See the hikes", "tours.html", "dark"))
      + split(1, "", "On the rope", "The way down", "See the waterfall from a thrilling new angle on the rope, with the water right beside you.", [], "upside-down", btn("See abseiling", "tours.html#abseiling", "dark"))
      + f'</section>{journey()}' + enquire("air-cliff"))
 
 # ---------- contact and booking ----------
 page("contact.html", f"Contact | {NAME}", f"Call or WhatsApp {NUM} to book a Sipi Falls hike or abseiling.",
-     hero_contact() + enquire("air-orbit") + mapblock())
+     phero("Come to Sipi.", "Call or message us. Tell us when you want to come and what you want to do.") + enquire("stock-family") + mapblock())
 page("book.html", f"Book a trip | {NAME}", "Choose your trip and date, then send it on WhatsApp.",
-     f'<section class="book wrap"><div class="book-pic">{img("stock-hiker", lazy=False)}<div><h1>Book a trip</h1><p>Fill this in and send it on WhatsApp. We will agree the price, meeting point and time with you.</p></div></div>{form()}</section>')
+     phero("Book a trip.", "Fill this in and send it on WhatsApp. We will agree the price, meeting point and time with you.")
+     + f'<section class="section flush"><div class="wrap book">{form()}<aside class="talk"><h2>Prefer to talk?</h2><p>Call or send a WhatsApp message.</p><a href="{CALL}">Call {NUM}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp {NUM}</a><p>Sipi, eastern Uganda</p></aside></div></section>')
 print("built")

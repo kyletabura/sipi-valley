@@ -84,46 +84,15 @@
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
   }
 
-  /* map: Leaflet loads only when the section is close, to save mobile data */
-  var mapEl = $('#sipiMap');
-  if (mapEl && 'IntersectionObserver' in window) {
-    var picks = $$('.places button'), map = null, pins = [], chosen = 0;
-    var choose = function (i, move) {
-      chosen = i;
-      picks.forEach(function (b, n) { b.setAttribute('aria-pressed', n === i); });
-      $('#placeName').textContent = picks[i].querySelector('span').textContent;
-      $('#placeText').textContent = picks[i].dataset.text;
-      pins.forEach(function (p, n) { p.getElement().firstChild.classList.toggle('on', n === i); p.setZIndexOffset(n === i ? 500 : 0); });
-      if (map && move) {
-        var to = [+picks[i].dataset.lat, +picks[i].dataset.lon];
-        if (still) map.setView(to, 16); else map.flyTo(to, 16, { duration: 1.6 });
-      }
+  /* map of Uganda: pins and buttons choose the same place */
+  var places = $$('.places button');
+  if (places.length) {
+    var choose = function (i) {
+      $$('.places button, .ug .pin').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.i === i); });
+      $('#placeName').textContent = places[i].dataset.name;
+      $('#placeText').textContent = places[i].dataset.text;
     };
-    picks.forEach(function (b, i) { b.addEventListener('click', function () { choose(i, true); }); });
-    var draw = function () {
-      mapEl.textContent = '';
-      map = L.map(mapEl, { scrollWheelZoom: false, dragging: !L.Browser.mobile });
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-      var points = picks.map(function (b) { return [+b.dataset.lat, +b.dataset.lon]; });
-      /* on wide screens keep every pin clear of the card and the chips */
-      map.fitBounds(points, window.innerWidth > 1000 ? { paddingTopLeft: [480, 110], paddingBottomRight: [80, 150] } : { padding: [48, 48] });
-      pins = points.map(function (p, i) {
-        return L.marker(p, { icon: L.divIcon({ className: '', html: '<span class="pin">' + (i + 1) + '</span>', iconSize: [34, 34] }), title: picks[i].querySelector('span').textContent })
-          .addTo(map).on('click', function () { choose(i, false); });
-      });
-      choose(chosen, false);
-    };
-    var watch = new IntersectionObserver(function (found) {
-      if (!found[0].isIntersecting) return;
-      watch.disconnect();
-      var css = document.createElement('link'), js = document.createElement('script');
-      css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-      js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-      css.onload = function () { document.head.appendChild(js); };
-      js.onload = draw;
-      document.head.appendChild(css);
-    }, { rootMargin: '600px' });
-    watch.observe(mapEl);
+    $$('.places button, .ug .pin').forEach(function (b) { b.addEventListener('click', function () { choose(+b.dataset.i); }); });
   }
 
   /* GSAP motion. Everything is already visible without it, and none of it runs when motion is reduced. */
@@ -147,31 +116,9 @@
       gsap.to('.hero-in', { yPercent: -22, opacity: .15, ease: 'none', scrollTrigger: scrub('.hero', 'top top', 'bottom top') });
       gsap.to('.hero video', { scale: 1.18, ease: 'none', scrollTrigger: scrub('.hero', 'top top', 'bottom top') });
     }
-    if ($('.h-tours')) {
-      gsap.from('.h-tours .h-copy > *', { y: 60, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out' });
-      gsap.from('.col img', { yPercent: 100, duration: 1.5, stagger: .15, ease: 'expo.out' });
-      each('.col img', function (im, i) { gsap.fromTo(im, { scale: 1.25 }, { scale: 1, objectPosition: i === 1 ? '50% 80%' : '50% 20%', ease: 'none', scrollTrigger: scrub('.h-tours', 'top top') }); });
-    }
-    if ($('.h-gallery')) {
-      gsap.from('.h-gallery h1', { yPercent: 60, opacity: 0, duration: 1.3, ease: 'expo.out' });
-      each('.row', function (r, i) { gsap.fromTo(r, { x: i ? -260 : 0 }, { x: i ? 160 : -520, ease: 'none', scrollTrigger: scrub('.h-gallery', 'top top') }); });
-    }
-    if ($('.h-about')) {
-      gsap.from('.h-about-top > *', { y: 70, opacity: 0, duration: 1.2, stagger: .15, ease: 'expo.out' });
-      gsap.fromTo('.grow', { width: '82%', borderRadius: 60 }, { width: '100%', borderRadius: 0, ease: 'none', scrollTrigger: scrub('.grow', 'top 85%', 'top 15%') });
-      gsap.fromTo('.grow img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: scrub('.grow') });
-    }
-    if ($('.h-contact')) {
-      gsap.from('.glass', { x: -80, opacity: 0, duration: 1.3, ease: 'expo.out', delay: .2 });
-      gsap.fromTo('.h-contact > img', { scale: 1.2 }, { scale: 1, duration: 2.2, ease: 'power3.out' });
-    }
-    if ($('.book-pic')) {
-      gsap.from('.book-pic', { clipPath: 'inset(100% 0 0 0 round 28px)', duration: 1.3, ease: 'expo.inOut' });
-      gsap.from('.book .enquiry > label, .book .enquiry > .two', { y: 30, opacity: 0, duration: .8, stagger: .07, ease: 'power3.out', delay: .3 });
-    }
+    if ($('.page-hero')) gsap.from('.page-hero .wrap > *', { y: 60, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out' });
 
     /* sections */
-    each('.ribbon-track', function (t) { gsap.fromTo(t, { xPercent: 0 }, { xPercent: -45, ease: 'none', scrollTrigger: scrub('.ribbon') }); });
     each('.polas figure', function (f) {
       var cs = getComputedStyle(f);
       gsap.fromTo(f, { '--tx': cs.getPropertyValue('--x').trim(), '--ty': cs.getPropertyValue('--y').trim() }, { '--tx': '0%', '--ty': '0%', ease: 'none', scrollTrigger: scrub('.polas', 'top 95%', 'center 55%') });
@@ -182,7 +129,10 @@
     arrive('.band-in h2', { x: -70, opacity: 0, duration: 1.1, ease: 'expo.out' });
     arrive('.rope li', { y: 60, opacity: 0, duration: .9, stagger: .18, ease: 'back.out(1.6)' }, '.rope');
     each('.band > img, .enquire > img', function (im) { gsap.fromTo(im, { yPercent: -10, scale: 1.2 }, { yPercent: 10, scale: 1.2, ease: 'none', scrollTrigger: scrub(im.parentElement) }); });
-    arrive('.map-head h2', { yPercent: 50, opacity: 0, duration: 1.2, ease: 'expo.out' }, '.map-head');
+    if ($('.ug')) {
+      gsap.fromTo('.ug path', { strokeDashoffset: 1, fillOpacity: 0 }, { strokeDashoffset: 0, fillOpacity: 1, duration: 2.2, ease: 'power2.inOut', scrollTrigger: { trigger: '.ug', start: 'top 80%', once: true } });
+      arrive('.ug .pin', { scale: 0, duration: .8, stagger: .15, delay: 1.2, ease: 'back.out(2)' }, '.ug');
+    }
     if ($('.rope-line')) gsap.fromTo('.rope-line', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: scrub('.journey-in', 'top 85%', 'center 55%') });
     arrive('.journey li', { y: 100, opacity: 0, rotate: 4, duration: 1, stagger: .16, ease: 'expo.out' }, '.journey-in');
     arrive('.steps li', { y: 50, opacity: 0, duration: .9, stagger: .12, ease: 'expo.out' }, '.steps');
@@ -192,7 +142,9 @@
       gsap.from(row.querySelector('.split-tx').children, { y: 40, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: row, start: 'top 65%', once: true } });
     });
     arrive('.reveal', { clipPath: 'inset(0 100% 0 0)', duration: 1.4, ease: 'expo.inOut' });
-    window.addEventListener('load', function () { ST.refresh(); });
+    var again, remeasure = function () { clearTimeout(again); again = setTimeout(function () { ST.refresh(); }, 150); };
+    window.addEventListener('load', remeasure);
+    each('img[loading="lazy"]', function (im) { if (!im.complete) im.addEventListener('load', remeasure, { once: true }); });
   }
 
   /* forms open WhatsApp with the message filled in */
