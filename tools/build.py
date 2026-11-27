@@ -1,5 +1,5 @@
 """Writes the six pages. Edit text here, then run: python tools/build.py  (style.css and main.js are hand-written)."""
-import os
+import hashlib, os
 from urllib.parse import quote
 from PIL import Image
 
@@ -22,6 +22,9 @@ ALT = {
     "air-valley": "Aerial view of Sipi Falls with green farmland stretching beyond the cliff",
     "hero-wide": "Aerial view of Sipi Falls and the green valley around it",
 }
+
+def ver(name):  # changes when the file changes, so browsers never keep an old copy
+    return name + "?v=" + hashlib.md5(open(os.path.join(ROOT, name), "rb").read()).hexdigest()[:8]
 
 def img(n, cls="", lazy=True):
     w, h = Image.open(os.path.join(ROOT, "assets", "img", n + ".webp")).size
@@ -104,7 +107,7 @@ def page(file, title, desc, main):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{ver("style.css")}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -115,7 +118,7 @@ def page(file, title, desc, main):
 </main>
 {footer()}
 <a class="wa-float" href="{WA}" target="_blank" rel="noopener">WhatsApp</a>
-<script src="main.js" defer></script>
+<script src="{ver("main.js")}" defer></script>
 </body>
 </html>
 '''
@@ -182,6 +185,25 @@ def mapblock():
   </div>
 </section>'''
 
+def memories():
+    shots = "".join(f"<figure>{img(n)}</figure>" for n in ["first-fall", "upside-down", "path", "third-fall", "group"])
+    return f'''<section class="memories">
+  <div class="wrap memories-in"><div class="polas">{shots}</div>
+  <div class="memories-tx"><h2>Every <mark>memory</mark> here is different. The next one could be yours.</h2><div class="actions">{btn("Choose your trip", "tours.html", "dark")}</div></div></div>
+</section>'''
+
+def journey():
+    items = "".join(f"<li><b>{i + 1}</b><div>{img(p)}<h3>{a}</h3><p>{t}</p></div></li>" for i, ((a, t), p) in enumerate(zip(STEPS, ["path", "ropes", "group", "viewpoint"])))
+    start = btn("Start on WhatsApp", wa(f"Hello {NAME}, I would like to plan a visit."))
+    return f'''<section class="journey section">
+  <div class="heading wrap"><h2>How booking works</h2><p>Four easy steps from your first message to the water.</p></div>
+  <div class="wrap journey-in">
+    <svg class="rope-line" viewBox="0 0 1000 112" preserveAspectRatio="none" aria-hidden="true"><path d="M125 28C250 28 250 84 375 84S500 28 625 28S750 84 875 84"/></svg>
+    <ol>{items}</ol>
+  </div>
+  <p class="center">{start}</p>
+</section>'''
+
 # ---------- home ----------
 tabs = "".join(f'<button type="button" role="tab" id="t{i}" aria-controls="p{i}" aria-selected="{"true" if not i else "false"}" aria-label="{t[2]}"></button>' for i, t in enumerate(TRIPS))
 panels = "".join(f'<div class="slide" id="p{i}" role="tabpanel" aria-labelledby="t{i}"><div class="split-ph">{img(p)}</div><div class="split-tx"><p class="kind">{kind}</p><h3>{name}</h3><p>{text}</p><div class="actions">{btn("See this trip", f"tours.html#{sid}", "dark")}</div></div></div>' for i, (sid, kind, name, text, _, p) in enumerate(TRIPS))
@@ -195,6 +217,7 @@ home = f'''<section class="hero">
   <div class="strip-tx"><h1>Chase the Sipi Falls</h1><p>Hike to the waterfalls and abseil beside them.</p></div>
   <a class="strip-book" href="{wa(f"Hello {NAME}, I would like to book a trip.")}" target="_blank" rel="noopener">Book on WhatsApp</a>
 </section>
+{memories()}
 <section class="section">
   {head("Explore Sipi", "Walk into the green hills of eastern Uganda and discover the three waterfalls of Sipi. Feel the cool spray, hear the falls thunder and see the valley from a new angle.")}
   <div class="slides" id="slides">{panels}<div class="dots" role="tablist" aria-label="Highlights">{tabs}</div></div>
@@ -209,7 +232,7 @@ home = f'''<section class="hero">
   <div class="wrap trail"><figure class="trail-video">{VIDEO}</figure>{img("path")}{img("viewpoint")}{img("group")}{img("upside-down")}</div>
   <p class="center">{btn("Open the gallery", "gallery.html", "line")}</p>
 </section>
-<section class="section tint">{head("How booking works")}<div class="wrap">{numbered(STEPS)}</div></section>
+{journey()}
 {enquire()}'''
 page("index.html", f"{NAME} | Sipi Falls hikes and abseiling, Uganda", f"Hike to the Sipi Falls and abseil beside a waterfall with {NAME}. Book on WhatsApp {NUM}.", home)
 
@@ -240,7 +263,7 @@ page("about.html", f"About | {NAME}", f"{NAME} offers hiking and abseiling at th
      + f'<section class="section">{head("Made for adventurers", f"{NAME} takes visitors hiking to the Sipi Falls and abseiling beside a waterfall in eastern Uganda.")}'
      + split(0, "", "On foot", "The walk in", "Walk through the valley, along red paths and green slopes, and discover the beauty of Sipi Falls.", [], "path", btn("See the hikes", "tours.html", "dark"))
      + split(1, "", "On the rope", "The way down", "See the waterfall from a thrilling new angle on the rope, with the water right beside you.", [], "upside-down", btn("See abseiling", "tours.html#abseiling", "dark"))
-     + f'</section><section class="section tint">{head("How booking works")}<div class="wrap">{numbered(STEPS)}</div></section>' + enquire("air-cliff"))
+     + f'</section>{journey()}' + enquire("air-cliff"))
 
 # ---------- contact and booking ----------
 page("contact.html", f"Contact | {NAME}", f"Call or WhatsApp {NUM} to book a Sipi Falls hike or abseiling.",

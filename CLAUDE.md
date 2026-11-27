@@ -25,6 +25,10 @@ Kyle disliked an orange palette: use the first version's forest green `#0a2a20`,
 and helmet yellow `#ffc531` (dark text on yellow). From vita-travel.webflow.io: wide dark map with big heading,
 place chips and card; "Hike the falls + Abseil" with stepped numbers.
 
+## Home sections Kyle asked for
+After the hero: photo collage (`memories()`, idea from travelworldescape.com). "How booking works" is
+`journey()`: photo cards on a rope line. Kyle called the plain numbered circles basic.
+
 ## Map
 `mapblock()` in `tools/build.py` (home and contact). Kyle liked the map on tourisme-sumene-artense.com.
 Positions from OpenStreetMap (First, Simba, Ngasire, Chebukoch falls; Sipi village). Client must confirm which
@@ -38,7 +42,7 @@ they call "second" and "third", and the meeting point. Leaflet 1.9.4 from unpkg,
 
 ## Build
 - Pages are GENERATED: edit `tools/build.py`, run `python tools/build.py`. Never edit the HTML.
-- `style.css` and `main.js` are hand-written.
+- `style.css` and `main.js` are hand-written. Re-run build after editing them (it stamps a version on the links).
 - `python tools/media.py` remakes pictures and video from `assets/src` (gitignored; needs ffmpeg, Pillow).
 - Main wording from Perplexity (27 Nov 2026, Kyle approved), edited to drop guide and safety claims.
   Bring list, map text and bullet points are Claude's: client to confirm.
