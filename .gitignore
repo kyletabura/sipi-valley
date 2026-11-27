@@ -2,3 +2,6 @@ assets/src/
 .vercel
 __pycache__/
 .taste-skill/
+
+.vercel
+.env*

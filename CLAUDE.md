@@ -58,7 +58,8 @@ After the hero: photo collage (`memories()`, idea from travelworldescape.com). "
 `python -m http.server 8140`, then http://localhost:8140
 
 ## Live
-Published on Kyle's request (27 Nov). Message the client or change the CRM only when Kyle asks.
+https://sipi-valley.vercel.app, repo kyletabura/sipi-valley (private). Pushing to `master` deploys.
+Push only when Kyle asks. Published on Kyle's request (27 Nov). Message the client or change the CRM only when Kyle asks.
 
 ## Gotchas
 - Client media is small (video 368x496, photos 678-1080px wide): never enlarge much.
