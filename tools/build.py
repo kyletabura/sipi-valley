@@ -69,13 +69,13 @@ TRIPS = [  # id, kind, name, text, points, picture
     ("abseiling", "On the rope", "Abseiling", "Try abseiling beside a waterfall for an unforgettable view of Sipi. Come down on the rope as the water rushes past.",
      ["1 hour, US$50", "Helmets and ropes", "Tell us if it is your first time"], "ropes"),
 ]
-RATES = [  # name, duration, US dollars
-    ("Hiking Sipi Falls", "2–4 hrs", 15),
-    ("Abseiling", "1 hr", 50),
-    ("Sunset viewing", "1–2 hrs", 10),
-    ("Coffee tour experience", "2–3 hrs", 15),
-    ("Mt Elgon hiking", "3–4 hrs", 15),
-    ("Community walks and cultural drama", "3–5 hrs", 20),
+RATES = [  # name, duration, description, US dollars
+    ("Hiking Sipi Falls", "2–4 hrs", "Walk the valley paths and reach one, two or all three waterfalls.", 15),
+    ("Abseiling", "1 hr", "Descend on a rope right beside a waterfall — an unforgettable view.", 50),
+    ("Sunset viewing", "1–2 hrs", "Watch the sun drop over the valley from the best spot above the falls.", 10),
+    ("Coffee tour experience", "2–3 hrs", "Follow a coffee bean from tree to cup on a guided farm walk.", 15),
+    ("Mt Elgon hiking", "3–4 hrs", "Hike the lower slopes of Mount Elgon through forest and open farmland.", 15),
+    ("Community walks and cultural drama", "3–5 hrs", "Walk with local families and enjoy a live cultural performance.", 20),
 ]
 NEEDS = [r[0] for r in RATES] + ["Hotel booking", "Mt Elgon trekking", "Not sure yet"]
 PAGES = [("index.html", "Home"), ("tours.html", "Tours"), ("gallery.html", "Gallery"), ("about.html", "About"), ("contact.html", "Contact")]
@@ -248,7 +248,7 @@ def mapblock():
 </section>'''
 
 def rates():
-    cards = "".join(f'<li><h3>{n}</h3><p class="time">{t}</p><p class="price"><small>US$</small>{p}</p>{btn("Book on WhatsApp", wa(f"Hello {NAME}, I would like to book: {n} (US${p})."), "solid")}</li>' for n, t, p in RATES)
+    cards = "".join(f'<li><h3>{n}</h3><p class="time">{t}</p><p class="desc">{d}</p><p class="price"><small>US$</small>{p}</p>{btn("Book now", wa(f"Hello {NAME}, I would like to book: {n} (US${p})."), "solid")}</li>' for n, t, d, p in RATES)
     ask = btn("Ask us", wa(f"Hello {NAME}, I would like to ask about hotel stays or a multi-day Mt Elgon trek."))
     return f'''<section class="rates section" id="rates">
   {head("Trips and prices", "Six ways to explore Sipi. Pick what suits your day and book straight on WhatsApp.")}
