@@ -4,13 +4,14 @@ Six static pages (index, tours, gallery, about, contact, book) for a tour busine
 Goal: bookings by WhatsApp, form or call. Client lead L029 in the Sanyu CRM.
 
 ## Facts (do not invent more)
-- Name "Sipi Valley Adventures". WhatsApp 0775 715 352 (chat number; calls on it not confirmed).
-- Offers: hiking the Sipi Falls (their photos label a first, second and third waterfall) and abseiling.
-- No prices, durations, heights, reviews, years, guide names, email or meeting point given.
-- No logo given: the header uses the name as text; `assets/favicon.svg` is a stand-in.
-- The rope steps and "before you come" tips are general advice: client to confirm.
-- OPEN: the WhatsApp profile name is "sipifallstrekkers.com". That site is branded "Sipi Falls Trekkers" with
-  other phone numbers. Not confirmed as theirs, so nothing was taken from it. Kyle to ask.
+- "Sipi Valley Adventures". 0775 715 352 takes calls and WhatsApp (client, 28 Nov).
+- Prices (client, 28 Nov), in `RATES` in build.py: Sipi Falls hiking 2-4h $15; abseiling 1h $50; sunset viewing 1-2h
+  $10; coffee tour 2-3h $15; Mt Elgon hiking 3-4h $15; community walks and cultural drama 3-5h $20.
+  Hotel bookings and Mt Elgon trekking: contact us. No "per person" was said.
+- Logo: client's round badge, `assets/src/client/logo.jpg`; `media.py` makes `assets/logo-*.webp` and icons.
+- sipifallstrekkers.com is a friend's site: take nothing from it. Client approved the wording.
+- Still unknown: meeting point, which falls are "second" and "third", reviews, years, email.
+- The rope steps and "before you come" tips are general advice written by Claude.
 
 ## Design (Kyle, 27 Nov 2026)
 Kyle rejected a first version that copied the Hass design. Keep this one original. His references:

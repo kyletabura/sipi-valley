@@ -64,3 +64,17 @@ for item, name in [("39590141", "stock-family"), ("5223506", "stock-view"), ("52
     im = Image.open(os.path.join(SRC, "stock-photos", item + ".jpg")).convert("RGB")
     im.thumbnail((1920, 1920))
     save(im, name)
+
+# ---------- client logo (round badge, sent on WhatsApp 28 Nov) ----------
+from PIL import ImageChops, ImageDraw
+badge = Image.open(os.path.join(SRC, "client", "logo.jpg")).convert("RGB")
+ink = ImageChops.difference(badge, Image.new("RGB", badge.size, "white")).convert("L").point(lambda v: 255 if v > 40 else 0)
+left, top, right, bottom = ink.getbbox()
+cx, cy, r = (left + right) / 2, (top + bottom) / 2, max(right - left, bottom - top) / 2 + 6
+badge = badge.crop((round(cx - r), round(cy - r), round(cx + r), round(cy + r))).convert("RGBA")
+big = Image.new("L", (badge.width * 4, badge.height * 4), 0)
+ImageDraw.Draw(big).ellipse((2, 2, big.width - 3, big.height - 3), fill=255)
+badge.putalpha(big.resize(badge.size, Image.LANCZOS))
+for name, px in [("logo-160.webp", 160), ("logo-400.webp", 400), ("favicon.png", 64), ("touch-icon.png", 180)]:
+    out = badge.resize((px, px), Image.LANCZOS)
+    out.save(os.path.join(ROOT, "assets", name), **({"quality": 90, "method": 6} if name.endswith("webp") else {}))

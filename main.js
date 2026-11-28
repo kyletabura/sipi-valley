@@ -131,6 +131,7 @@
       gsap.fromTo(f, { '--tx': cs.getPropertyValue('--x').trim(), '--ty': cs.getPropertyValue('--y').trim() }, { '--tx': '0%', '--ty': '0%', ease: 'none', scrollTrigger: scrub('.polas', 'top 95%', 'center 55%') });
     });
     each('.heading', function (h) { gsap.from(h.children, { y: 50, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true } }); });
+    arrive('.rate-list li', { y: 60, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out' }, '.rate-list');
     arrive('.memories-tx', { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out' });
     arrive('.tile', { y: 90, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out' }, '.tiles');
     arrive('.band-in h2', { x: -70, opacity: 0, duration: 1.1, ease: 'expo.out' });
