@@ -370,7 +370,11 @@ button{cursor:pointer}
   .tile span{padding:16px 8px 14px}
   .legal{padding-bottom:64px}
   .rate-list{grid-template-columns:minmax(0,1fr)}
-  .rate-list .price{font-size:52px}
+  .rate-list li{align-items:center;text-align:center}
+  .rate-list .price{font-size:52px;justify-content:center}
+  .rate-list li .btn{width:100%}
+  .rate-more{flex-direction:column;align-items:center;text-align:center;gap:16px}
+  .rate-more p{font-size:18px}
   .rate-more .btn{flex:1 1 100%}
   .page-hero .actions .btn{flex:1 1 100%}
   .page-hero>img{object-position:62% 45%}

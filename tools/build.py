@@ -69,13 +69,13 @@ TRIPS = [  # id, kind, name, text, points, picture
     ("abseiling", "On the rope", "Abseiling", "Try abseiling beside a waterfall for an unforgettable view of Sipi. Come down on the rope as the water rushes past.",
      ["1 hour, US$50", "Helmets and ropes", "Tell us if it is your first time"], "ropes"),
 ]
-RATES = [  # name, time, US dollars: exactly as the client sent them
-    ("Hiking Sipi Falls", "2 to 4 hours", 15),
-    ("Abseiling", "1 hour", 50),
-    ("Sunset viewing", "1 to 2 hours", 10),
-    ("Coffee tour experience", "2 to 3 hours", 15),
-    ("Mt Elgon hiking", "3 to 4 hours", 15),
-    ("Community walks and cultural drama", "3 to 5 hours", 20),
+RATES = [  # name, duration, US dollars
+    ("Hiking Sipi Falls", "2–4 hrs", 15),
+    ("Abseiling", "1 hr", 50),
+    ("Sunset viewing", "1–2 hrs", 10),
+    ("Coffee tour experience", "2–3 hrs", 15),
+    ("Mt Elgon hiking", "3–4 hrs", 15),
+    ("Community walks and cultural drama", "3–5 hrs", 20),
 ]
 NEEDS = [r[0] for r in RATES] + ["Hotel booking", "Mt Elgon trekking", "Not sure yet"]
 PAGES = [("index.html", "Home"), ("tours.html", "Tours"), ("gallery.html", "Gallery"), ("about.html", "About"), ("contact.html", "Contact")]
@@ -248,12 +248,12 @@ def mapblock():
 </section>'''
 
 def rates():
-    cards = "".join(f'<li><h3>{n}</h3><p class="time">{t}</p><p class="price"><small>US$</small>{p}</p>{btn("Book this", wa(f"Hello {NAME}, I would like to book: {n} (US${p})."), "dark")}</li>' for n, t, p in RATES)
-    ask = btn("Contact us", wa(f"Hello {NAME}, I would like to ask about hotel bookings or Mt Elgon trekking."))
+    cards = "".join(f'<li><h3>{n}</h3><p class="time">{t}</p><p class="price"><small>US$</small>{p}</p>{btn("Book on WhatsApp", wa(f"Hello {NAME}, I would like to book: {n} (US${p})."), "solid")}</li>' for n, t, p in RATES)
+    ask = btn("Ask us", wa(f"Hello {NAME}, I would like to ask about hotel stays or a multi-day Mt Elgon trek."))
     return f'''<section class="rates section" id="rates">
-  {head("Trips and prices", "Pick a trip, see how long it takes and book it on WhatsApp.")}
+  {head("Trips and prices", "Six ways to explore Sipi. Pick what suits your day and book straight on WhatsApp.")}
   <div class="wrap"><ul class="rate-list">{cards}</ul>
-    <div class="rate-more"><p>Hotel bookings and Mt Elgon trekking: contact us.</p>{ask}</div></div>
+    <div class="rate-more"><p>Hotel stays and multi-day Mt Elgon treks — ask us.</p>{ask}</div></div>
 </section>'''
 
 def memories():
